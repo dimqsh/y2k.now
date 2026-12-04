@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>y2k piece</title>
+<link rel="icon" href="data:,">
+<!-- A bare page that mounts one piece, for work on it:
+       demo.html?piece=<name>            the piece's own markup, once
+       demo.html?piece=<name>&n=3        three copies
+       demo.html?piece=<name>&tokens=0   without the kit's tokens (a piece must work alone)
+     The site's pages load a piece the same way: its stylesheet, its markup, its script. -->
+<style>
+  @font-face { font-family: 'Inter'; src: url('site/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: 'Instrument Serif'; src: url('site/fonts/instrument-serif-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'M PLUS Rounded 1c'; src: url('site/fonts/m-plus-rounded-1c-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+  @font-face { font-family: 'Rubik Bubbles'; src: url('site/fonts/rubik-bubbles-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  html { background: #0a0a0a; color: #ededed; font: 400 15px/24px 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; }
+  #stage { box-sizing: border-box; display: grid; gap: 40px; justify-items: center; align-content: center; min-height: 100vh; padding: 48px 24px; background: #0e0e0e; }
+  #note { margin: 0; color: #8f8f8f; }
+</style>
+</head>
+<body>
+<main id="stage"></main>
+<script>
+(async function () {
+  'use strict';
+  const stage = document.getElementById('stage');
+  const query = new URLSearchParams(location.search);
+  const name = (query.get('piece') || '').replace(/[^a-z0-9-]/g, '');
+  const note = (text) => { stage.innerHTML = '<p id="note"></p>'; stage.firstChild.textContent = text; };
+  if (!name) return note('demo.html?piece=<name>, for example demo.html?piece=cd');
+  const base = `skills/y2k-${name}/assets/template/${name}`;
+  const add = (tag, attrs) => new Promise((resolve, reject) => {
+    const el = Object.assign(document.createElement(tag), attrs);
+    el.onload = resolve;
+    el.onerror = () => reject(new Error(`${attrs.href || attrs.src} did not load`));
+    document.head.append(el);
+  });
+  try {
+    if (query.get('tokens') !== '0') await add('link', { rel: 'stylesheet', href: 'skills/y2k/assets/tokens.css' });
+    await add('link', { rel: 'stylesheet', href: `${base}.css` });
+    const markup = await fetch(`${base}.html`).then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${base}.html: ${r.status}`))));
+    const copies = Math.max(1, Math.min(12, Number(query.get('n')) || 1));
+    stage.innerHTML = markup.repeat(copies);
+    // The script is optional: a piece without one is plain HTML and CSS. A piece has a script
+    // exactly when its markup says so, data-y2k="<name>", so that is what decides: nothing is
+    // asked for that might not be there, and no folder listing is read (a static host has none).
+    if (markup.includes(`data-y2k="${name}"`)) await add('script', { src: `${base}.js` });
+    document.title = `y2k-${name}`;
+  } catch (error) {
+    note(String(error.message || error));
+  }
+})();
+</script>
+</body>
+</html>

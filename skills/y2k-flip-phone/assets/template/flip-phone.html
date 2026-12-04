@@ -1,0 +1,59 @@
+<!-- y2k-flip-phone: a pink flip phone whose screen is a list of contacts. Real links, so
+     the phone works without the script, where it simply stands open. The script opens the
+     lid when the phone scrolls into view, wires the keys and lets it run down its list.
+     To add a contact: one more <li> in .y2k-flip-phone__contacts and one more number key in
+     .y2k-flip-phone__keys with the next digit (the keys are matched to contacts by order).
+     A contact with no link yet is a <span class="y2k-flip-phone__entry is-soon">.
+     Knobs, as custom properties on the block: --shell-1 to --shell-3, --screen-1,
+     --screen-2, --flakes (none for a plain shell), --size (a number, 1 = 236px wide; use it, do
+     not scale the phone from outside). Options as data-attributes:
+     data-wake="view|open", data-browse (ms between steps, 0 = off), data-buzz (ms, 0 = off).
+     The two handsets on the green and red keys are drawn for this kit: an arc band with a rounded
+     block at each end.
+     This is sample data: change every name, handle and link. -->
+<div class="y2k-flip-phone is-open" data-y2k="flip-phone" role="group" aria-label="Contacts">
+  <div class="y2k-flip-phone__lid">
+    <div class="y2k-flip-phone__inner">
+      <span class="y2k-flip-phone__earpiece" aria-hidden="true"></span>
+      <div class="y2k-flip-phone__display">
+        <p class="y2k-flip-phone__status" aria-hidden="true"><span class="y2k-flip-phone__signal"><i></i><i></i><i></i><i></i></span><span>YOU</span><span class="y2k-flip-phone__battery"></span></p>
+        <p class="y2k-flip-phone__title">Contacts</p>
+        <ul class="y2k-flip-phone__contacts">
+          <li><a class="y2k-flip-phone__entry" href="https://example.com/you" target="_blank" rel="noopener"><span class="y2k-flip-phone__icon" aria-hidden="true">I</span><span class="y2k-flip-phone__name">Instagram</span><span class="y2k-flip-phone__handle">@you</span></a></li>
+          <li><span class="y2k-flip-phone__entry is-soon"><span class="y2k-flip-phone__icon" aria-hidden="true">T</span><span class="y2k-flip-phone__name">TikTok</span><span class="y2k-flip-phone__handle">soon</span></span></li>
+          <li><a class="y2k-flip-phone__entry" href="https://example.com/you" target="_blank" rel="noopener"><span class="y2k-flip-phone__icon" aria-hidden="true">X</span><span class="y2k-flip-phone__name">X</span><span class="y2k-flip-phone__handle">@you</span></a></li>
+          <li><a class="y2k-flip-phone__entry" href="https://example.com/you" target="_blank" rel="noopener"><span class="y2k-flip-phone__icon" aria-hidden="true">in</span><span class="y2k-flip-phone__name">LinkedIn</span><span class="y2k-flip-phone__handle">Your Name</span></a></li>
+          <li><a class="y2k-flip-phone__entry" href="https://example.com/you" target="_blank" rel="noopener"><span class="y2k-flip-phone__icon" aria-hidden="true">G</span><span class="y2k-flip-phone__name">GitHub</span><span class="y2k-flip-phone__handle">@you</span></a></li>
+          <li><a class="y2k-flip-phone__entry" href="mailto:you@example.com"><span class="y2k-flip-phone__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="y2k-flip-phone__name">Email</span><span class="y2k-flip-phone__handle">you@example.com</span></a></li>
+        </ul>
+        <p class="y2k-flip-phone__note" aria-live="polite"></p>
+        <p class="y2k-flip-phone__softkeys" aria-hidden="true"><span>Call</span><span>Close</span></p>
+      </div>
+    </div>
+    <button class="y2k-flip-phone__outer" type="button" aria-label="Open the phone" inert>
+      <span class="y2k-flip-phone__outer-screen"><span class="y2k-flip-phone__outer-time">you</span><span class="y2k-flip-phone__outer-hint">tap to open</span></span>
+      <span class="y2k-flip-phone__outer-camera"></span>
+    </button>
+  </div>
+  <div class="y2k-flip-phone__hinge" aria-hidden="true"></div>
+  <div class="y2k-flip-phone__base">
+    <div class="y2k-flip-phone__nav">
+      <button class="y2k-flip-phone__key is-call" type="button" data-key="call" aria-label="Call: open the selected contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.34 22A14.6 14.6 0 0 1 2 7.66A2.19 2.19 0 0 1 6.39 7.58A10.21 10.21 0 0 0 16.42 17.61A2.19 2.19 0 0 1 16.34 22ZM17.32 20.89L15.3 18.86A1.72 1.72 0 0 1 15.3 16.43L17.05 14.68A1.72 1.72 0 0 1 19.48 14.68L21.5 16.7A1.72 1.72 0 0 1 21.5 19.13L19.75 20.89A1.72 1.72 0 0 1 17.32 20.89ZM5.14 8.7L3.11 6.68A1.72 1.72 0 0 1 3.11 4.25L4.87 2.5A1.72 1.72 0 0 1 7.3 2.5L9.32 4.52A1.72 1.72 0 0 1 9.32 6.95L7.57 8.7A1.72 1.72 0 0 1 5.14 8.7Z"/></svg></button>
+      <div class="y2k-flip-phone__dpad">
+        <button type="button" data-key="up" aria-label="Previous contact"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 3l4 5H2z"/></svg></button>
+        <button type="button" data-key="ok" aria-label="Open the selected contact">OK</button>
+        <button type="button" data-key="down" aria-label="Next contact"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9L2 4h8z"/></svg></button>
+      </div>
+      <button class="y2k-flip-phone__key is-end" type="button" data-key="end" aria-label="End: close the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.29 10.75A12.33 12.33 0 0 1 21.71 10.75A2.13 2.13 0 0 1 18.35 13.37A8.06 8.06 0 0 0 5.65 13.37A2.13 2.13 0 0 1 2.29 10.75ZM2.67 12.06L5.26 12.06A1.67 1.67 0 0 1 6.93 13.73L6.93 16.32A1.67 1.67 0 0 1 5.26 17.99L2.67 17.99A1.67 1.67 0 0 1 1 16.32L1 13.73A1.67 1.67 0 0 1 2.67 12.06ZM18.74 12.06L21.33 12.06A1.67 1.67 0 0 1 23 13.73L23 16.32A1.67 1.67 0 0 1 21.33 17.99L18.74 17.99A1.67 1.67 0 0 1 17.07 16.32L17.07 13.73A1.67 1.67 0 0 1 18.74 12.06Z"/></svg></button>
+    </div>
+    <div class="y2k-flip-phone__keys">
+      <button type="button" data-key="1" aria-label="1: Instagram">1<small>IG</small></button>
+      <button type="button" data-key="2" aria-label="2: TikTok">2<small>TT</small></button>
+      <button type="button" data-key="3" aria-label="3: X">3<small>X</small></button>
+      <button type="button" data-key="4" aria-label="4: LinkedIn">4<small>IN</small></button>
+      <button type="button" data-key="5" aria-label="5: GitHub">5<small>GH</small></button>
+      <button type="button" data-key="6" aria-label="6: Email">6<small>@</small></button>
+    </div>
+    <span class="y2k-flip-phone__mic" aria-hidden="true"></span>
+  </div>
+</div>

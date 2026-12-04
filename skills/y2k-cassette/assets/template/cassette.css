@@ -1,0 +1,189 @@
+/* y2k-cassette: a compact cassette in 3D (100.4 x 63.8 x 12 mm) that turns under the pointer
+   and keeps a slow sway. The turning is done by cassette.js, which writes one transform on
+   the body; this file draws every face and the reels. Without the script the block shows a
+   flat label with the title and the time. */
+.y2k-cassette {
+  --w: min(440px, 76vw);                    /* the cassette's width; the rest follows. Any length (px, rem, em, vw, cqi, and min(), max(), clamp(), calc() of them); not a % */
+  --ink: var(--y2k-pink, #ff4fa3);          /* the colour of the stripe, the letter and the sound mark; data-ink, if set, wins over it */
+  --h: calc(var(--w) * 0.6355);
+  --d: calc(var(--w) * 0.1195);
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: content-box;
+  width: var(--w);
+  padding: calc(var(--w) * 0.18) 0;
+  perspective: calc(var(--w) * 2.72);
+  /* A finger moving up or down scrolls the page; one moving sideways turns the cassette. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* What shows until the script has built the cassette. */
+.y2k-cassette__plain {
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 18px 22px;
+  border-top: 8px solid var(--ink);
+  border-radius: 12px;
+  background: #f4efe2;
+  color: #1b1b1b;
+  font: 400 22px/1.1 var(--y2k-bubble, 'Rubik Bubbles', 'Arial Rounded MT Bold', system-ui, sans-serif);
+  text-transform: uppercase;
+}
+
+.y2k-cassette__plain span {
+  font: 800 16px/1 var(--y2k-sans, 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif);
+}
+
+.y2k-cassette.is-ready { cursor: grab; }
+.y2k-cassette.is-ready:active { cursor: grabbing; }
+.y2k-cassette.is-ready .y2k-cassette__plain { display: none; }
+.y2k-cassette:focus-visible { outline: 2px solid var(--y2k-focus, #ff9ad5); outline-offset: 4px; border-radius: 16px; }
+
+/* The tape's colour glows on the wall behind it. A still sibling of the box that turns, so
+   its opacity never touches the 3D. */
+.y2k-cassette.is-ready::before {
+  content: '';
+  position: absolute;
+  inset: 6% -12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--ink) 70%, #ffffff 30%), transparent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* The box. Every face is placed from its middle. */
+.y2k-cassette__body {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+}
+
+.y2k-cassette__face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.y2k-cassette__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.y2k-cassette__front,
+.y2k-cassette__back {
+  width: var(--w);
+  height: var(--h);
+  border-radius: calc(var(--w) * 0.03);
+}
+
+.y2k-cassette__front { transform: translateZ(calc(var(--d) / 2)); }
+.y2k-cassette__back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.y2k-cassette__top,
+.y2k-cassette__bottom { width: var(--w); height: var(--d); }
+.y2k-cassette__top { transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 0.5px)); }
+.y2k-cassette__bottom { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 - 0.5px)); }
+.y2k-cassette__left,
+.y2k-cassette__right { width: var(--d); height: var(--h); }
+.y2k-cassette__left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2 - 0.5px)); }
+.y2k-cassette__right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 0.5px)); }
+
+/* What the script fills into the pictures: the tape's colour and its words. */
+.y2k-cassette__ink { fill: var(--ink); }
+.y2k-cassette__side { font-family: var(--y2k-round, 'M PLUS Rounded 1c', 'Arial Rounded MT Bold', system-ui, sans-serif); font-weight: 900; font-size: 118px; }
+.y2k-cassette__title { fill: #1b1b1b; }
+.y2k-cassette__title.is-bubble { font-family: var(--y2k-bubble, 'Rubik Bubbles', 'Arial Rounded MT Bold', system-ui, sans-serif); font-size: 50px; }
+.y2k-cassette__title.is-serif { font-family: var(--y2k-serif, 'Instrument Serif', Georgia, serif); font-style: italic; font-size: 62px; }
+.y2k-cassette__time { fill: #1b1b1b; font-family: var(--y2k-sans, 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif); font-weight: 800; font-size: 40px; }
+.y2k-cassette__credit { fill: #3b3b3b; font-family: var(--y2k-sans, 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif); font-weight: 700; font-size: 17px; letter-spacing: 2px; }
+.y2k-cassette__note { fill: #3b3b3b; font-family: var(--y2k-sans, 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif); font-weight: 600; font-size: 17px; }
+
+/* The window over the reels, at its place on the label (in viewBox units / 1004 x 638). */
+.y2k-cassette__window {
+  position: absolute;
+  left: 23.9%;
+  top: 34.5%;
+  width: 52.2%;
+  height: 18.2%;
+  border-radius: calc(var(--w) * 0.016);
+  overflow: hidden;
+}
+
+/* The tape on each reel: a full reel's size, scaled down as it unwinds (cassette.js). */
+.y2k-cassette__pack {
+  position: absolute;
+  left: 13.4%;
+  top: 50%;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a1a10 0 33%, #4b2f1d 34% 70%, #5a3923 71% 98%, #2b1b10 99%);
+  translate: -50% -50%;
+  transition: scale 0.3s linear;
+}
+
+.y2k-cassette__pack.is-right { left: 86.6%; }
+
+.y2k-cassette__hub {
+  position: absolute;
+  left: 13.4%;
+  top: 50%;
+  width: 17%;
+  translate: -50% -50%;
+  animation: y2k-cassette-reel 2.4s linear infinite;
+  animation-play-state: paused;
+}
+
+.y2k-cassette__hub.is-right { left: 86.6%; }
+
+/* The hubs turn while the cassette is in view and running; out of sight they are paused. */
+.y2k-cassette.is-rolling .y2k-cassette__hub { animation-play-state: running; }
+
+@keyframes y2k-cassette-reel {
+  to { rotate: 360deg; }
+}
+
+/* Smoked plastic over the window, with a streak of light on it. */
+.y2k-cassette__glass {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.12) 28%, transparent 36%),
+    rgba(20, 20, 24, 0.28);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
+/* The light on the face: a band three faces wide that slides as the cassette turns (the
+   script moves it by translate, on its own layer, so the label under it is never repainted). */
+.y2k-cassette__shine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.16) 48%, transparent 58%);
+  pointer-events: none;
+  translate: -33.3333% 0;
+  will-change: transform;
+}
+
+/* Last in the file on purpose: a rule further down would win over these. The script also
+   starts no loop under this setting. */
+@media (prefers-reduced-motion: reduce) {
+  .y2k-cassette__hub { animation: none; }
+  .y2k-cassette__pack { transition: none; }
+}

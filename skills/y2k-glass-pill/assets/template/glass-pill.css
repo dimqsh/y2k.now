@@ -1,0 +1,148 @@
+/* y2k-glass-pill: a pill of glass with a beam of light running round it.
+   The glass is a tint, a gloss on its upper half, a bright upper lip and a hairline, inside
+   a real 1.5px transparent border. The beam is drawn by glass-pill.js on a small canvas that
+   lies behind the glass: whole in the border, where there is no glass, and softened through
+   the glass inside it. There is no backdrop-filter here (nothing but this pill is behind
+   it), and no mask and no filter on anything that moves: the beam is a canvas, and a canvas
+   that is redrawn is not a CSS loop. */
+.y2k-glass-pill {
+  --lead: 0;                                     /* where in the lap the beam starts, 0 to 1 */
+  --lap: var(--y2k-lap, 2.6s);                   /* one beam once round the pill */
+  --edge-left: var(--y2k-pink, #ff4fa3);         /* the colours the beam uncovers: left end, */
+  --edge-top: var(--y2k-yellow, #ffd36b);        /* along the top, */
+  --edge-right: var(--y2k-cyan, #6bf0ff);        /* right end, */
+  --edge-bottom: var(--y2k-violet, #b48cff);     /* along the bottom */
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0 12px;
+  /* The rim. A real border: the browser snaps its 1.5px to the screen's pixels, so the rim
+     stays exactly that thick. A faint line until the script has drawn the beam over it. */
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: none;
+  color: var(--y2k-soft, #cdcdcd);
+  font: 500 13px/1 var(--y2k-sans, 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif);
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-appearance: none;
+  appearance: none;
+  /* What a page's reset for button, a and span would otherwise bring in. */
+  width: auto;
+  height: auto;
+  min-width: 0;
+  max-width: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-transform: none;
+  text-indent: 0;
+  text-shadow: none;
+  box-shadow: none;
+  transform: none;
+}
+
+/* A page's hover, active and focus rules for button and a (`button:hover { background }`)
+   can be more specific than the reset above: the doubled class answers them. */
+.y2k-glass-pill.y2k-glass-pill:hover,
+.y2k-glass-pill.y2k-glass-pill:active,
+.y2k-glass-pill.y2k-glass-pill:focus,
+.y2k-glass-pill.y2k-glass-pill:focus-visible {
+  background: none;
+  box-shadow: none;
+  text-decoration: none;
+  text-shadow: none;
+  transform: none;
+}
+
+/* The script has drawn the beam: the border is then transparent, so the beam shows in it. */
+.y2k-glass-pill.is-lit { border-color: transparent; }
+
+/* The glass, inside the border: a light tint, a gloss that fades down from its upper edge,
+   a bright upper lip and a hairline all round. */
+.y2k-glass-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    linear-gradient(var(--y2k-gloss, rgba(255, 255, 255, 0.2)), rgba(255, 255, 255, 0)) top / 100% 48% no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.1)),
+    var(--y2k-glass, rgba(14, 14, 16, 0.32));
+  box-shadow:
+    inset 0 1px 0 var(--y2k-lip, rgba(255, 255, 255, 0.34)),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+  transition: background-color 0.25s ease;
+}
+
+/* What the script adds: the canvas the beam is drawn on, over the border box. Its size is
+   set by the script, in pixels, on the element; the rest is what a page's reset for canvas,
+   img and svg (max-width: 100%, display, vertical-align, margin) must not touch. */
+.y2k-glass-pill > .y2k-glass-pill__beam {
+  position: absolute;
+  left: -1.5px;
+  top: -1.5px;
+  z-index: -2;
+  display: block;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: baseline;
+  pointer-events: none;
+}
+
+/* A button or a link answers; a span is only a label. */
+.y2k-glass-pill:not(span) { cursor: pointer; }
+.y2k-glass-pill:not(span):hover { color: var(--y2k-ink, #ededed); }
+.y2k-glass-pill:not(span):hover::before { background-color: rgba(130, 130, 140, 0.3); }
+.y2k-glass-pill:not(span):active::before { background-color: rgba(190, 190, 200, 0.3); }
+.y2k-glass-pill:focus-visible { outline: 2px solid var(--y2k-focus, #ff9ad5); outline-offset: 2px; }
+
+/* A name on a pill: the same pink to cyan as the owner's page, drawn once. */
+.y2k-glass-pill__name {
+  background: linear-gradient(90deg, var(--y2k-pink, #ff4fa3), var(--y2k-holo-1, #ff9ad5) 45%, var(--y2k-holo-3, #9ff0ff));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: inherit;          /* not what a page's reset gives a span */
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.y2k-glass-pill__icon {
+  flex: none;
+  display: block;
+  margin: 0;
+  max-width: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* On a phone: a little smaller. */
+@media (max-width: 640px) {
+  .y2k-glass-pill { padding: 0 10px; font-size: 12px; }
+}
+
+/* Less motion: the beam rests on the lower left of each pill (the script draws that one
+   frame), and the glass no longer fades between its tints. */
+@media (prefers-reduced-motion: reduce) {
+  .y2k-glass-pill::before { transition: none; }
+}

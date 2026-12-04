@@ -1,0 +1,520 @@
+/* The site's own look: the owner's page (dimqhs.me) as a place for a kit. A near-black page,
+   a centred column on paper with a 1px line each side, a dot grid on the sides, title bands
+   between dashed rules with serif italic titles, a 76px gutter (16px on a phone).
+   It keeps the kit's rules: one light from the upper left, loops that only move finished
+   pictures, rest under reduced motion, nothing blurred behind glass, a visible focus. */
+
+@font-face { font-family: 'Inter'; src: url('fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/instrument-serif-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'M PLUS Rounded 1c'; src: url('fonts/m-plus-rounded-1c-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Rubik Bubbles'; src: url('fonts/rubik-bubbles-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+/* The site's own names for the kit's tokens, each with the kit's value as its fallback. */
+:root {
+  color-scheme: dark;
+  --page: var(--y2k-page, #0a0a0a);
+  --paper: var(--y2k-paper, #0e0e0e);
+  --band: var(--y2k-band, #141414);
+  --ink: var(--y2k-ink, #ededed);
+  --soft: var(--y2k-soft, #cdcdcd);
+  --muted: var(--y2k-muted, #8f8f8f);
+  --line: var(--y2k-line, #2a2a2a);
+  --dash: var(--y2k-dash, #343434);
+  --focus: var(--y2k-focus, #ff9ad5);
+  --pink: var(--y2k-pink, #ff4fa3);
+  --sans: var(--y2k-sans, 'Inter', system-ui, sans-serif);
+  --serif: var(--y2k-serif, 'Instrument Serif', Georgia, serif);
+  --round: var(--y2k-round, 'M PLUS Rounded 1c', system-ui, sans-serif);
+  /* Commands and code are the one thing set in what the system has. */
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gutter: 76px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--page); }
+
+/* The dot wave, the kit's own piece, is the page's background as on the owner's page: one fixed
+   layer behind the column, its dots only on the sides (`--avoid: .column` tells the piece to
+   leave the column alone; it reads that when it mounts, so this file is linked in the head), the still grid where there is no script. Each page has its own sky, as a weather app
+   has: the palette is the piece's four knobs. */
+.site-wave {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.site-wave .y2k-dot-wave { --height: 100%; --avoid: .column; }
+[data-sky="home"] .site-wave .y2k-dot-wave { --color-1: #ff8fc6; --color-2: #8fd3ff; --color-3: #ffe3a8; --color-4: #c9b6ff; }
+[data-sky="pieces"] .site-wave .y2k-dot-wave { --color-1: #9be7c4; --color-2: #8fb8ff; --color-3: #c9b6ff; --color-4: #d6f5a8; }
+[data-sky="system"] .site-wave .y2k-dot-wave { --color-1: #ffc88a; --color-2: #8fd1c9; --color-3: #f4b79a; --color-4: #c3dcf3; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 15px/24px var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+[hidden] { display: none !important; }
+
+a { color: inherit; text-underline-offset: 3px; }
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 10;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 600;
+}
+.skip:focus { top: 12px; }
+
+/* ---- The column ---- */
+
+.column {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 912px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-block: 0;
+}
+
+main { flex: 1; padding-bottom: 56px; }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 16px var(--gutter);
+}
+
+.mark {
+  font: italic 400 26px/1 var(--serif);
+  text-decoration: none;
+}
+
+.nav { display: flex; gap: 4px; }
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.nav a:hover { color: var(--ink); border-color: var(--line); }
+.nav a[aria-current] { color: var(--ink); background: var(--band); border-color: var(--line); }
+
+/* A title band, as on the owner's page. */
+.bar {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin: 0;
+  padding: 2px var(--gutter) 0;
+  background: var(--band);
+  border-block: 1px dashed var(--dash);
+  font: italic 400 30px/1 var(--serif);
+}
+
+.in { margin-inline: var(--gutter); }
+.bar + .in, .bar + .cards { margin-top: 32px; }
+.section { margin-top: 56px; }
+
+.soft { color: var(--soft); }
+.muted { color: var(--muted); }
+
+/* ---- Buttons and commands ---- */
+
+/* A pill with the light on its upper left: a bright lip above, a darker edge below. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--band);
+  color: var(--ink);
+  font: 600 15px/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.14);
+}
+.btn:hover { border-color: #444; }
+.btn.small { height: 32px; padding: 0 14px; font-size: 14px; }
+.btn.primary {
+  border-color: var(--pink);
+  background: var(--pink);
+  color: #17040d;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+.btn.primary:hover { background: #ff6db3; border-color: #ff6db3; }
+
+.note { color: var(--soft); font-size: 14px; }
+.note.is-bad { color: #ff8a8a; }
+.note:empty { display: none; }
+
+.cmd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 10px 10px 16px;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.cmd code {
+  flex: 1 1 260px;
+  min-width: 0;
+  font: 400 14px/22px var(--mono);
+  overflow-wrap: anywhere;
+}
+
+/* ---- Footer ---- */
+
+.footer {
+  padding: 24px var(--gutter) 28px;
+  background: var(--band);
+  border-top: 1px dashed var(--dash);
+}
+.footer p { margin: 0; font: italic 400 26px/32px var(--serif); }
+.footer a { text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ---- Home ---- */
+
+/* The stage is composed, not listed: the phone is the one big object, the cassette the clear
+   second, and the rest (the disc, the tag, six stickers) lie round them at their own angles,
+   each on its own slow beat. Nothing here is a picture: they are the pieces themselves. */
+.stage-home {
+  position: relative;
+  height: 470px;
+  overflow: hidden;
+}
+
+/* A piece floats where it is put (--x, --y, --r, --k); the wrapper inside it drifts. Only the
+   finished picture moves: translate, never a filter or a mask on what moves. */
+.float {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  rotate: var(--r, 0deg);
+  scale: var(--k, 1);
+}
+.drift { display: block; animation: site-drift var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate; }
+
+@keyframes site-drift {
+  from { translate: 0 -7px; }
+  to { translate: 0 7px; }
+}
+
+/* A piece whose fragment holds several samples is spread over the stage by the site: the
+   fragment is pasted whole, and each sample takes its own place from the rules below. */
+.spot { display: contents; }
+.stage-home .y2k-glass-pill,
+.stage-home .y2k-star-sticker-set .y2k-star-sticker {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+.stage-home .y2k-star-sticker-set .y2k-star-sticker { translate: -50% -50%; }
+.stage-home .y2k-star-sticker-set { display: contents; }
+.stage-home .y2k-star-sticker-sprite { position: absolute; }
+
+/* The pills: only the tag is true here, so only it is shown, tilted and drifting. A control that
+   does nothing is not shown on the stage: the sample button and the sample link stay on the
+   piece's own card and page. ("Get the system" is outside the stage.) */
+/* A pill is centred on its place by a still transform, so its drift is the same plain pixel
+   translate as the others' and the compositor can run it. */
+.stage-home .y2k-glass-pill { transform: translate(-50%, -50%); rotate: var(--r, 0deg); animation: site-drift var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate; }
+.stage-home .y2k-glass-pill:is(button, [href]) { display: none; }
+.stage-home .y2k-glass-pill:is(span) { --x: 19%; --y: 11%; --r: -5deg; --t: 6.5s; --d: -1s; }
+
+/* The stickers: heart, @, note, bolt, peace, smile, in the order the fragment has them. */
+.stage-home .y2k-star-sticker:nth-child(1) { --x: 40%; --y: 12%; --k: 0.9; }
+.stage-home .y2k-star-sticker:nth-child(2) { --x: 80%; --y: 38%; --k: 0.85; }
+.stage-home .y2k-star-sticker:nth-child(3) { --x: 7%; --y: 74%; --k: 0.9; }
+.stage-home .y2k-star-sticker:nth-child(4) { --x: 89%; --y: 66%; --k: 1.05; }
+.stage-home .y2k-star-sticker:nth-child(5) { --x: 14%; --y: 44%; --k: 0.9; }
+.stage-home .y2k-star-sticker:nth-child(6) { --x: 75%; --y: 88%; --k: 0.85; }
+
+/* What is out of sight waits: paused, not removed, so it keeps its layer. */
+.stage-home.is-away .drift,
+.stage-home.is-away .y2k-glass-pill,
+.stage-home.is-away .y2k-star-sticker__bob,
+.stage-home.is-away .y2k-cd { animation-play-state: paused; }
+
+.hero {
+  padding: 4px var(--gutter) 0;
+  text-align: center;
+}
+
+/* The headline is the glitter-text piece, its big word sized for this line. */
+.hero h1.y2k-glitter-text--big {
+  --size: clamp(40px, 7.6vw, 66px);
+  display: block;
+  text-wrap: balance;
+}
+.hero .line { text-wrap: balance; }
+
+/* "Get the system" is the glass-pill piece, brought up to the height of the button beside it. */
+.hero .y2k-glass-pill { min-height: 40px; padding: 0 20px; font-size: 15px; font-weight: 600; }
+
+.hero .line { max-width: 30em; margin: 12px auto 0; color: var(--soft); font-size: 18px; line-height: 28px; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+
+.steps { margin-block: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding: 0 0 0 40px; counter-increment: step; }
+.steps li + li { margin-top: 20px; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--band);
+  color: var(--soft);
+  font: 600 13px/24px var(--sans);
+  text-align: center;
+}
+.steps strong { display: block; font-weight: 600; }
+.steps .cmd { margin-top: 10px; }
+
+.honest { margin-block: 20px 0; color: var(--muted); font-size: 14px; }
+
+/* ---- Pieces: a card per piece ---- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 28px;
+  margin: 0 var(--gutter);
+  padding: 0;
+  list-style: none;
+}
+
+.card { min-width: 0; }
+.card h3 { margin: 18px 0 0; font: italic 400 28px/1.1 var(--serif); }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.card p { margin: 6px 0 0; color: var(--soft); }
+.card .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; }
+.card .more { color: var(--soft); }
+
+/* Where a piece runs: calm, still paper, the piece in the middle. On a card the stage has
+   one height for every piece, and the piece is scaled to fit it. */
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 280px;
+  padding: 16px;
+  overflow: hidden;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.stage[data-flow="row"] { flex-direction: row; gap: 10px; }
+.stage { text-align: center; }
+.stage > * { max-width: 100%; }
+.stage.fixed { height: 300px; min-height: 0; }
+.stage.fixed > * { scale: var(--k, 1); flex: none; }
+.stage.tall { min-height: 360px; padding: 40px 24px; }
+/* Where the CD is shown it is bigger than the 18px it has beside a word (its own knob). */
+/* On a card the stage is for the piece alone, and every piece is given what makes it fill it. */
+.stage .y2k-cd { --size: 150px; --hole: var(--page); }
+.stage .y2k-glitter-text { --size: 34px; white-space: nowrap; }
+.stage .y2k-glitter-text--big { --size: 60px; }
+.stage .y2k-star-sticker-set { display: grid; grid-template-columns: repeat(3, auto); gap: 14px 26px; padding: 0; }
+.stage .y2k-cassette { --w: 270px; }
+.stage.tall .y2k-glitter-text { --size: 44px; }
+.stage.tall .y2k-glitter-text--big { --size: 84px; }
+.stage.tall .y2k-cassette { --w: min(440px, 76vw); }
+/* A field fills its stage, edge to edge. */
+.stage .y2k-dot-wave { position: absolute; inset: 0; width: 100%; height: 100%; scale: none; }
+.card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.stage-home .y2k-cd { --size: 60px; }
+/* The phone is sized by its own knob (the layout box follows it), not scaled from outside. */
+.stage-home .y2k-flip-phone { --size: 0.7; }
+.stage.fixed .y2k-flip-phone { --size: 0.42; }
+/* A field has the width of what holds it: on the home stage that is nothing, so it is given one. */
+
+/* ---- A piece's page ---- */
+
+.crumb { margin: 28px var(--gutter) 0; color: var(--muted); font-size: 14px; }
+.crumb a { text-decoration: none; }
+.crumb a:hover { text-decoration: underline; }
+
+.head h1 { margin: 10px var(--gutter) 0; font: italic 400 52px/1.05 var(--serif); }
+.head .lead { max-width: 34em; margin: 10px var(--gutter) 0; color: var(--soft); font-size: 18px; line-height: 28px; }
+.head .cmd { margin: 22px var(--gutter) 0; }
+.head .honest { margin: 12px var(--gutter) 0; }
+.head + .stage, main > .stage { margin: 28px var(--gutter) 0; }
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 40px var(--gutter) 0;
+}
+.tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--band); border: 1px solid var(--line); border-radius: 999px; }
+.tabs [role="tab"] {
+  height: 32px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 600 14px/1 var(--sans);
+  cursor: pointer;
+}
+.tabs [role="tab"]:hover { color: var(--ink); }
+.tabs [role="tab"][aria-selected="true"] { background: var(--ink); color: var(--page); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.6); }
+.switch .raw { margin-left: auto; color: var(--soft); font-size: 14px; }
+
+.view { margin: 28px var(--gutter) 0; }
+.view[hidden] { display: none; }
+
+/* Rendered Markdown, for People and for the rules. */
+.doc { max-width: 40em; }
+.doc.wide { max-width: none; }
+.doc > :first-child { margin-top: 0; }
+.doc h2 { margin: 44px 0 0; padding-top: 14px; border-top: 1px dashed var(--dash); font: italic 400 30px/1.15 var(--serif); }
+.doc h3 { margin: 32px 0 0; font: 600 17px/26px var(--sans); }
+.doc h4 { margin: 24px 0 0; font: 600 15px/24px var(--sans); }
+.doc p, .doc ul, .doc ol, .doc blockquote, .doc .table, .doc pre { margin: 12px 0 0; }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc li + li { margin-top: 6px; }
+.doc .lead-doc { color: var(--soft); font-size: 17px; line-height: 27px; }
+.doc blockquote { padding-left: 16px; border-left: 2px solid var(--line); color: var(--soft); }
+.doc hr { margin: 32px 0; border: 0; border-top: 1px dashed var(--dash); }
+
+.doc code, .token-name, .token-value {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--page);
+  font: 400 13px/20px var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.code {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: 400 13px/21px var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.doc .code code { padding: 0; border: 0; background: none; font: inherit; }
+.agent-text { margin: 0; color: var(--soft); }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.toc a { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--soft); font-size: 14px; text-decoration: none; }
+.toc a:hover { color: var(--ink); border-color: #444; }
+.doc > .toc + h2 { margin-top: 28px; }
+
+.table table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table th { color: var(--muted); font-weight: 600; font-size: 13px; }
+
+.miss { margin: 0; padding: 14px 16px; border: 1px dashed var(--dash); border-radius: 12px; color: var(--soft); }
+
+/* ---- System ---- */
+
+.group-note { margin: 28px 0 0; color: var(--soft); max-width: 40em; }
+.group-note:first-child { margin-top: 0; }
+.tokens, .faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin: 14px 0 0; padding: 0; list-style: none; }
+.token, .face { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.chip {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  /* a checker under the colour, so a see-through one reads as see-through */
+  background-image: linear-gradient(45deg, #1b1b1b 25%, transparent 25% 75%, #1b1b1b 75%), linear-gradient(45deg, #1b1b1b 25%, transparent 25% 75%, #1b1b1b 75%);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+}
+.token-text { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.token-use { color: var(--soft); font-size: 14px; line-height: 20px; }
+.token-value { color: var(--muted); }
+.face { flex-direction: column; gap: 8px; padding: 16px; background: var(--page); border: 1px solid var(--line); border-radius: 14px; }
+.face-sample { font-size: 30px; line-height: 1.15; overflow-wrap: anywhere; }
+
+/* ---- Narrow screens ---- */
+
+@media (max-width: 911px) {
+  .column { border-inline: 0; background: rgba(14, 14, 14, 0.9); }
+}
+
+@media (max-width: 640px) {
+  :root { --gutter: 16px; }
+  .bar { font-size: 26px; }
+  .section { margin-top: 40px; }
+  .stage-home { height: 440px; }
+  /* A smaller cast that still reads at a glance: the phone, the cassette, the disc, the tag
+     and three stickers. */
+  .stage-home .y2k-star-sticker:is(:nth-child(2), :nth-child(3), :nth-child(6)) { display: none; }
+  .stage-home .y2k-glass-pill:is(span) { --x: 27%; --y: 8%; }
+  .stage-home .y2k-star-sticker:nth-child(1) { --x: 55%; --y: 8%; --k: 0.8; }
+  .stage-home .y2k-star-sticker:nth-child(4) { --x: 89%; --y: 87%; --k: 0.9; }
+  .stage-home .y2k-star-sticker:nth-child(5) { --x: 12%; --y: 46%; --k: 0.8; }
+  .stage-home .y2k-cd { --size: 52px; }
+  .stage-home .y2k-flip-phone { --size: 0.55; }
+  .float { left: var(--mx, var(--x)); top: var(--my, var(--y)); scale: var(--mk, var(--k, 1)); }
+  .cards, .tokens, .faces { grid-template-columns: minmax(0, 1fr); }
+  .head h1 { font-size: 42px; }
+  .head .lead, .hero .line { font-size: 17px; }
+  .switch .raw { margin-left: 0; }
+  .footer p { font-size: 22px; line-height: 28px; }
+
+  /* A table row stacks: the name, then each value under its column's name. */
+  .table table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .table td { padding: 2px 0; border: 0; }
+  .table td:not(:first-child)::before { content: attr(data-label) ': '; color: var(--muted); font-size: 13px; }
+}
+
+/* ---- Rest ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  .drift, .stage-home .y2k-glass-pill { animation: none; }
+}

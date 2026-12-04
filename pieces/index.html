@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pieces: y2k.now</title>
+<meta name="description" content="Every Y2K piece, running. Copy its skill or open its page.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../skills/y2k/assets/tokens.css">
+<link rel="stylesheet" href="../site/site.css">
+<!--y2k-assets:start-->
+<link rel="stylesheet" href="../skills/y2k-cassette/assets/template/cassette.css">
+<link rel="stylesheet" href="../skills/y2k-cd/assets/template/cd.css">
+<link rel="stylesheet" href="../skills/y2k-dot-wave/assets/template/dot-wave.css">
+<link rel="stylesheet" href="../skills/y2k-flip-phone/assets/template/flip-phone.css">
+<link rel="stylesheet" href="../skills/y2k-glass-pill/assets/template/glass-pill.css">
+<link rel="stylesheet" href="../skills/y2k-glitter-text/assets/template/glitter-text.css">
+<link rel="stylesheet" href="../skills/y2k-star-sticker/assets/template/star-sticker.css">
+<script src="../skills/y2k-cassette/assets/template/cassette.js" defer></script>
+<script src="../skills/y2k-dot-wave/assets/template/dot-wave.js" defer></script>
+<script src="../skills/y2k-flip-phone/assets/template/flip-phone.js" defer></script>
+<script src="../skills/y2k-glass-pill/assets/template/glass-pill.js" defer></script>
+<!--y2k-assets:end-->
+</head>
+<body data-root="../" data-sky="pieces">
+<div class="site-wave" aria-hidden="true"><!--y2k:dot-wave:start-->
+<!-- y2k-dot-wave: a field of dots that rolls like a wave behind a page. It only decorates, so
+     it is hidden from a screen reader. Load dot-wave.css and dot-wave.js; the script adds the
+     canvas. Without it, this is the still grey grid.
+     Knobs, as custom properties on the block: --height (320px), --ground, --color-1 to
+     --color-4 (the palette), --avoid (a selector: no dots behind that column, e.g. --avoid:
+     .column) and --flow (ms a new palette takes, 1600). A page's stylesheet sets them with a
+     rule that targets the block; the same two exist as data-avoid and data-flow. If a rule on
+     a parent changes them later, call y2k.dotWave.get(block).refresh(). A rule must come after
+     dot-wave.css or be more specific than .y2k-dot-wave (.page .y2k-dot-wave).
+     The worker is the script's own file; if the page bundles scripts, name that file with
+     data-worker="path/to/dot-wave.js" on the block.
+     As the page's own fixed background, give it:
+       style="position: fixed; inset: 0; z-index: -1; --height: 100%"
+     and put it first in <body>. From script: y2k.dotWave.get(block).setPalette([...four
+     colours]) flows the wave into new colours. -->
+<div class="y2k-dot-wave" data-y2k="dot-wave" aria-hidden="true"></div>
+<!--y2k:dot-wave:end--></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="column">
+<header class="top">
+  <a class="mark" href="../">y2k.now</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../">Home</a>
+    <a href="../pieces/" aria-current="page">Pieces</a>
+    <a href="../system/">System</a>
+  </nav>
+</header>
+<main id="main">
+  <h1 class="bar">Pieces</h1>
+  <p class="in soft" style="margin-top:20px;max-width:36em">Each piece runs here as the files an agent installs. Copy its skill, or open its page to read what it is.</p>
+  <ul class="cards" style="margin-top:32px">
+    <li class="card" data-copy-scope>
+      <div class="stage fixed" data-flow="col" style="--k: 1"><!--y2k:cd:start-->
+<!-- y2k-cd: a small disc that turns. It only decorates, so it is hidden from a screen
+     reader; the words next to it say what it stands for.
+     Knobs, as custom properties on the element: --size (18px), --lap (5s), --hole (the
+     colour behind it). Add the class is-paused to hold it still. -->
+<span class="y2k-cd" aria-hidden="true"></span>
+<!--y2k:cd:end--></div>
+      <h3><a href="cd/">CD</a></h3>
+      <p>A small disc that turns.</p>
+      <div class="actions"><code hidden data-install="y2k-cd">npx skills add dimqsh/y2k.now --skill y2k-cd</code><button class="btn small" type="button" data-copy="install" data-done="Copied the install command" hidden>Copy skill</button><a class="more" href="cd/">Open page</a><span class="note" role="status" data-copy-note></span></div>
+    </li>
+    <li class="card" data-copy-scope>
+      <div class="stage fixed" data-flow="col" style="--k: 1.5; gap: 34px"><!--y2k:glass-pill:start-->
+<!-- y2k-glass-pill: a pill of glass with a beam of light running round it. The element may
+     be a <span>, an <a> or a <button>; the piece's script adds the canvas the beam is drawn
+     on (it only decorates, so it is aria-hidden). Without the script it is still a pill of
+     glass with a faint rim.
+     Knobs, as custom properties on the element: --lead (0 to 1, where in the lap this pill's
+     beam starts, so neighbours do not run in step), --lap (2.6s), --edge-left, --edge-top,
+     --edge-right, --edge-bottom (the four colours the beam uncovers).
+     The three below are samples. Replace the words, and point the link at a real page. The
+     button is only there to show a pill as a button: it does nothing until you give it a
+     click handler. -->
+<span class="y2k-glass-pill" data-y2k="glass-pill" style="--lead: 0.5"><span class="y2k-glass-pill__name">Now playing</span></span>
+<button class="y2k-glass-pill" type="button" data-y2k="glass-pill"><svg class="y2k-glass-pill__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg>Refresh</button>
+<a class="y2k-glass-pill" href="https://example.com/" data-y2k="glass-pill" style="--lead: 0.25">Read the docs</a>
+<!--y2k:glass-pill:end--></div>
+      <h3><a href="glass-pill/">Glass pill</a></h3>
+      <p>A pill of glass with a beam running round it.</p>
+      <div class="actions"><code hidden data-install="y2k-glass-pill">npx skills add dimqsh/y2k.now --skill y2k-glass-pill</code><button class="btn small" type="button" data-copy="install" data-done="Copied the install command" hidden>Copy skill</button><a class="more" href="glass-pill/">Open page</a><span class="note" role="status" data-copy-note></span></div>
+    </li>
+    <li class="card" data-copy-scope>
+      <div class="stage fixed" data-flow="col" style="--k: 1"><!--y2k:glitter-text:start-->
+<!-- y2k-glitter-text: words filled with a holographic gradient under glitter specks, with a
+     pink and cyan split on their edges. The words are real text, so a screen reader reads
+     them and they can be selected. Use a heading element where the words are a heading.
+     Knobs, as custom properties on the element: --size (36px), --tile (48px), --lap (1.4s),
+     --edge (1px), --edge-a, --edge-b. Add the class y2k-glitter-text--big for the big word
+     (84px, tile 64px, 7s, edge 2px), is-paused to hold it still. -->
+<span class="y2k-glitter-text">Your Name Here</span>
+<h2 class="y2k-glitter-text y2k-glitter-text--big">About Me</h2>
+<!--y2k:glitter-text:end--></div>
+      <h3><a href="glitter-text/">Glitter text</a></h3>
+      <p>Words in holographic glitter.</p>
+      <div class="actions"><code hidden data-install="y2k-glitter-text">npx skills add dimqsh/y2k.now --skill y2k-glitter-text</code><button class="btn small" type="button" data-copy="install" data-done="Copied the install command" hidden>Copy skill</button><a class="more" href="glitter-text/">Open page</a><span class="note" role="status" data-copy-note></span></div>
+    </li>
+    <li class="card" data-copy-scope>
+      <div class="stage fixed" data-flow="col" style="--k: 1"><!--y2k:star-sticker:start-->
+<!-- y2k-star-sticker: die-cut star stickers, each with a white glyph on top. They only
+     decorate, so they are hidden from a screen reader.
+     The sprite (the first <svg>) goes on a page ONCE, anywhere in <body>. If it is pasted
+     twice nothing breaks: the copies are identical and a <use> takes the first one.
+     Knobs, as custom properties in the sticker's style attribute: --color (the star's
+     colour), --size (76px), --turn (0deg), --delay (the bob's start, a negative time keeps
+     neighbours out of step), and --x, --y with the class is-placed to put it inside a
+     positioned parent. Glyphs: heart, at, note, bolt, peace, smile.
+     The row at the end (y2k-star-sticker-set) is here only to show the six: keep the
+     sprite, take the stickers you want out of the row, and lay them out your own way. -->
+<svg class="y2k-star-sticker-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <pattern id="y2k-star-sticker-halftone" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#000"/></pattern>
+  <symbol id="y2k-star-sticker-star" viewBox="-6 -6 112 112">
+    <path d="M50 7 L62.3 36 L93.7 38.8 L70 59.5 L77 90.2 L50 74 L23 90.2 L30 59.5 L6.3 38.8 L37.7 36 Z" fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M50 7 L62.3 36 L93.7 38.8 L70 59.5 L77 90.2 L50 74 L23 90.2 L30 59.5 L6.3 38.8 L37.7 36 Z" style="fill: var(--color, #ff4fa3)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M50 74 L77 90.2 L70 59.5 L93.7 38.8 L62.3 36 L50 52 Z" fill="url(#y2k-star-sticker-halftone)" opacity="0.2"/>
+    <ellipse cx="38" cy="34" rx="10" ry="4.5" transform="rotate(-30 38 34)" fill="#fff" opacity="0.75"/>
+  </symbol>
+  <symbol id="y2k-star-sticker-heart" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><path d="M50 70C32 58 33 42 42 41c4-.5 7 2 8 5 1-3 4-5.5 8-5 9 1 10 17-8 29Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></g></symbol>
+  <!-- The @ is text, set in the kit's rounded face; without that font the fallback stack draws it. -->
+  <symbol id="y2k-star-sticker-at" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><text x="50" y="67" text-anchor="middle" style="font-family: var(--y2k-round, 'M PLUS Rounded 1c', 'Arial Rounded MT Bold', system-ui, sans-serif)" font-weight="900" font-size="36" fill="#fff" stroke="#111" stroke-width="3.5" paint-order="stroke">@</text></g></symbol>
+  <symbol id="y2k-star-sticker-note" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><path d="M51 38v24.5a7 5.5-20 1 1-4-4.8V35l13 4.5v7Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></g></symbol>
+  <symbol id="y2k-star-sticker-bolt" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><path d="M55 34 41 57h9l-5 17 16-25h-9Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></g></symbol>
+  <symbol id="y2k-star-sticker-peace" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><g fill="none" stroke-linecap="round"><g stroke="#111" stroke-width="9"><circle cx="50" cy="56" r="14"/><path d="M50 42v28M50 56 40 66M50 56l10 10"/></g><g stroke="#fff" stroke-width="4.5"><circle cx="50" cy="56" r="14"/><path d="M50 42v28M50 56 40 66M50 56l10 10"/></g></g></g></symbol>
+  <symbol id="y2k-star-sticker-smile" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><circle cx="50" cy="56" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><ellipse cx="44.5" cy="52" rx="2" ry="3" fill="#111"/><ellipse cx="55.5" cy="52" rx="2" ry="3" fill="#111"/><path d="M42.5 59q7.5 7 15 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></g></symbol>
+</svg>
+
+<div class="y2k-star-sticker-set">
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #ff4fa3; --size: 76px; --turn: -12deg; --delay: 0s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-heart"/></svg></span></span>
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #ffd23f; --size: 60px; --turn: 10deg; --delay: -1.2s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-at"/></svg></span></span>
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #9b7bff; --size: 56px; --turn: 14deg; --delay: -2.1s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-note"/></svg></span></span>
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #ffd23f; --size: 72px; --turn: -10deg; --delay: -0.6s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-bolt"/></svg></span></span>
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #5ee7ff; --size: 80px; --turn: -8deg; --delay: -0.3s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-peace"/></svg></span></span>
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #ff4fa3; --size: 62px; --turn: 12deg; --delay: -1.4s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-smile"/></svg></span></span>
+</div>
+<!--y2k:star-sticker:end--></div>
+      <h3><a href="star-sticker/">Star sticker</a></h3>
+      <p>Die-cut star stickers with a glyph.</p>
+      <div class="actions"><code hidden data-install="y2k-star-sticker">npx skills add dimqsh/y2k.now --skill y2k-star-sticker</code><button class="btn small" type="button" data-copy="install" data-done="Copied the install command" hidden>Copy skill</button><a class="more" href="star-sticker/">Open page</a><span class="note" role="status" data-copy-note></span></div>
+    </li>
+    <li class="card" data-copy-scope>
+      <div class="stage fixed" data-flow="col"><!--y2k:flip-phone:start-->
+<!-- y2k-flip-phone: a pink flip phone whose screen is a list of contacts. Real links, so
+     the phone works without the script, where it simply stands open. The script opens the
+     lid when the phone scrolls into view, wires the keys and lets it run down its list.
+     To add a contact: one more <li> in .y2k-flip-phone__contacts and one more number key in
+     .y2k-flip-phone__keys with the next digit (the keys are matched to contacts by order).
+     A contact with no link yet is a <span class="y2k-flip-phone__entry is-soon">.
+     Knobs, as custom properties on the block: --shell-1 to --shell-3, --screen-1,
+     --screen-2, --flakes (none for a plain shell), --size (a number, 1 = 236px wide; use it, do
+     not scale the phone from outside). Options as data-attributes:
+     data-wake="view|open", data-browse (ms between steps, 0 = off), data-buzz (ms, 0 = off).
+     The two handsets on the green and red keys are drawn for this kit: an arc band with a rounded
+     block at each end.
+     This is sample data: change every name, handle and link. -->
+<div class="y2k-flip-phone is-open" data-y2k="flip-phone" role="group" aria-label="Contacts">
+  <div class="y2k-flip-phone__lid">
+    <div class="y2k-flip-phone__inner">
+      <span class="y2k-flip-phone__earpiece" aria-hidden="true"></span>
+      <div class="y2k-flip-phone__display">
+        <p class="y2k-flip-phone__status" aria-hidden="true"><span class="y2k-flip-phone__signal"><i></i><i></i><i></i><i></i></span><span>YOU</span><span class="y2k-flip-phone__battery"></span></p>
+        <p class="y2k-flip-phone__title">Contacts</p>
+        <ul class="y2k-flip-phone__contacts">
+          <li><a class="y2k-flip-phone__entry" href="https://example.com/you" target="_blank" rel="noopener"><span class="y2k-flip-phone__icon" aria-hidden="true">I</span><span class="y2k-flip-phone__name">Instagram</span><span class="y2k-flip-phone__handle">@you</span></a></li>
+          <li><span class="y2k-flip-phone__entry is-soon"><span class="y2k-flip-phone__icon" aria-hidden="true">T</span><span class="y2k-flip-phone__name">TikTok</span><span class="y2k-flip-phone__handle">soon</span></span></li>
+          <li><a class="y2k-flip-phone__entry" href="https://example.com/you" target="_blank" rel="noopener"><span class="y2k-flip-phone__icon" aria-hidden="true">X</span><span class="y2k-flip-phone__name">X</span><span class="y2k-flip-phone__handle">@you</span></a></li>
+          <li><a class="y2k-flip-phone__entry" href="https://example.com/you" target="_blank" rel="noopener"><span class="y2k-flip-phone__icon" aria-hidden="true">in</span><span class="y2k-flip-phone__name">LinkedIn</span><span class="y2k-flip-phone__handle">Your Name</span></a></li>
+          <li><a class="y2k-flip-phone__entry" href="https://example.com/you" target="_blank" rel="noopener"><span class="y2k-flip-phone__icon" aria-hidden="true">G</span><span class="y2k-flip-phone__name">GitHub</span><span class="y2k-flip-phone__handle">@you</span></a></li>
+          <li><a class="y2k-flip-phone__entry" href="mailto:you@example.com"><span class="y2k-flip-phone__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span><span class="y2k-flip-phone__name">Email</span><span class="y2k-flip-phone__handle">you@example.com</span></a></li>
+        </ul>
+        <p class="y2k-flip-phone__note" aria-live="polite"></p>
+        <p class="y2k-flip-phone__softkeys" aria-hidden="true"><span>Call</span><span>Close</span></p>
+      </div>
+    </div>
+    <button class="y2k-flip-phone__outer" type="button" aria-label="Open the phone" inert>
+      <span class="y2k-flip-phone__outer-screen"><span class="y2k-flip-phone__outer-time">you</span><span class="y2k-flip-phone__outer-hint">tap to open</span></span>
+      <span class="y2k-flip-phone__outer-camera"></span>
+    </button>
+  </div>
+  <div class="y2k-flip-phone__hinge" aria-hidden="true"></div>
+  <div class="y2k-flip-phone__base">
+    <div class="y2k-flip-phone__nav">
+      <button class="y2k-flip-phone__key is-call" type="button" data-key="call" aria-label="Call: open the selected contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.34 22A14.6 14.6 0 0 1 2 7.66A2.19 2.19 0 0 1 6.39 7.58A10.21 10.21 0 0 0 16.42 17.61A2.19 2.19 0 0 1 16.34 22ZM17.32 20.89L15.3 18.86A1.72 1.72 0 0 1 15.3 16.43L17.05 14.68A1.72 1.72 0 0 1 19.48 14.68L21.5 16.7A1.72 1.72 0 0 1 21.5 19.13L19.75 20.89A1.72 1.72 0 0 1 17.32 20.89ZM5.14 8.7L3.11 6.68A1.72 1.72 0 0 1 3.11 4.25L4.87 2.5A1.72 1.72 0 0 1 7.3 2.5L9.32 4.52A1.72 1.72 0 0 1 9.32 6.95L7.57 8.7A1.72 1.72 0 0 1 5.14 8.7Z"/></svg></button>
+      <div class="y2k-flip-phone__dpad">
+        <button type="button" data-key="up" aria-label="Previous contact"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 3l4 5H2z"/></svg></button>
+        <button type="button" data-key="ok" aria-label="Open the selected contact">OK</button>
+        <button type="button" data-key="down" aria-label="Next contact"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9L2 4h8z"/></svg></button>
+      </div>
+      <button class="y2k-flip-phone__key is-end" type="button" data-key="end" aria-label="End: close the phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.29 10.75A12.33 12.33 0 0 1 21.71 10.75A2.13 2.13 0 0 1 18.35 13.37A8.06 8.06 0 0 0 5.65 13.37A2.13 2.13 0 0 1 2.29 10.75ZM2.67 12.06L5.26 12.06A1.67 1.67 0 0 1 6.93 13.73L6.93 16.32A1.67 1.67 0 0 1 5.26 17.99L2.67 17.99A1.67 1.67 0 0 1 1 16.32L1 13.73A1.67 1.67 0 0 1 2.67 12.06ZM18.74 12.06L21.33 12.06A1.67 1.67 0 0 1 23 13.73L23 16.32A1.67 1.67 0 0 1 21.33 17.99L18.74 17.99A1.67 1.67 0 0 1 17.07 16.32L17.07 13.73A1.67 1.67 0 0 1 18.74 12.06Z"/></svg></button>
+    </div>
+    <div class="y2k-flip-phone__keys">
+      <button type="button" data-key="1" aria-label="1: Instagram">1<small>IG</small></button>
+      <button type="button" data-key="2" aria-label="2: TikTok">2<small>TT</small></button>
+      <button type="button" data-key="3" aria-label="3: X">3<small>X</small></button>
+      <button type="button" data-key="4" aria-label="4: LinkedIn">4<small>IN</small></button>
+      <button type="button" data-key="5" aria-label="5: GitHub">5<small>GH</small></button>
+      <button type="button" data-key="6" aria-label="6: Email">6<small>@</small></button>
+    </div>
+    <span class="y2k-flip-phone__mic" aria-hidden="true"></span>
+  </div>
+</div>
+<!--y2k:flip-phone:end--></div>
+      <h3><a href="flip-phone/">Flip phone</a></h3>
+      <p>A pink flip phone with a contact list.</p>
+      <div class="actions"><code hidden data-install="y2k-flip-phone">npx skills add dimqsh/y2k.now --skill y2k-flip-phone</code><button class="btn small" type="button" data-copy="install" data-done="Copied the install command" hidden>Copy skill</button><a class="more" href="flip-phone/">Open page</a><span class="note" role="status" data-copy-note></span></div>
+    </li>
+    <li class="card" data-copy-scope>
+      <div class="stage fixed" data-flow="col" style="--k: 1"><!--y2k:cassette:start-->
+<!-- y2k-cassette: a compact cassette in 3D that turns under the pointer (and the arrow keys)
+     and keeps a slow sway. Load cassette.css and cassette.js; the script builds the faces.
+     Without the script the block shows the flat label inside, which says the same words.
+     Knobs, as data-* on the element: data-title, data-time, data-ink (a colour), data-face
+     ("bubble" or "serif"), data-credit, data-note (an empty value shows none), data-run
+     (seconds one side takes to wind), data-intro="none" to skip the first spin. The sample
+     words (Side Project, 3:42, and the credit and note left to their defaults, "Mixtape" and
+     "High bias") are only there to show the piece: put your own. The colour is --ink, left to
+     the stylesheet here; data-ink, if you add it, wins over a stylesheet's --ink. The size
+     is --w on it (a length, 440px at most; not a percentage). A second cassette is another
+     copy of this block with its own words and colour. -->
+<div class="y2k-cassette" data-y2k="cassette" data-title="Side Project" data-time="3:42" data-face="bubble">
+  <p class="y2k-cassette__plain">Side Project <span>3:42</span></p>
+</div>
+<!--y2k:cassette:end--></div>
+      <h3><a href="cassette/">Cassette</a></h3>
+      <p>A cassette in 3D that turns.</p>
+      <div class="actions"><code hidden data-install="y2k-cassette">npx skills add dimqsh/y2k.now --skill y2k-cassette</code><button class="btn small" type="button" data-copy="install" data-done="Copied the install command" hidden>Copy skill</button><a class="more" href="cassette/">Open page</a><span class="note" role="status" data-copy-note></span></div>
+    </li>
+    <li class="card" data-copy-scope>
+      <div class="stage fixed" data-flow="col" style="--k: 1"><!--y2k:dot-wave:start-->
+<!-- y2k-dot-wave: a field of dots that rolls like a wave behind a page. It only decorates, so
+     it is hidden from a screen reader. Load dot-wave.css and dot-wave.js; the script adds the
+     canvas. Without it, this is the still grey grid.
+     Knobs, as custom properties on the block: --height (320px), --ground, --color-1 to
+     --color-4 (the palette), --avoid (a selector: no dots behind that column, e.g. --avoid:
+     .column) and --flow (ms a new palette takes, 1600). A page's stylesheet sets them with a
+     rule that targets the block; the same two exist as data-avoid and data-flow. If a rule on
+     a parent changes them later, call y2k.dotWave.get(block).refresh(). A rule must come after
+     dot-wave.css or be more specific than .y2k-dot-wave (.page .y2k-dot-wave).
+     The worker is the script's own file; if the page bundles scripts, name that file with
+     data-worker="path/to/dot-wave.js" on the block.
+     As the page's own fixed background, give it:
+       style="position: fixed; inset: 0; z-index: -1; --height: 100%"
+     and put it first in <body>. From script: y2k.dotWave.get(block).setPalette([...four
+     colours]) flows the wave into new colours. -->
+<div class="y2k-dot-wave" data-y2k="dot-wave" aria-hidden="true"></div>
+<!--y2k:dot-wave:end--></div>
+      <h3><a href="dot-wave/">Dot wave</a></h3>
+      <p>Dots that roll like a wave.</p>
+      <div class="actions"><code hidden data-install="y2k-dot-wave">npx skills add dimqsh/y2k.now --skill y2k-dot-wave</code><button class="btn small" type="button" data-copy="install" data-done="Copied the install command" hidden>Copy skill</button><a class="more" href="dot-wave/">Open page</a><span class="note" role="status" data-copy-note></span></div>
+    </li>
+  </ul>
+</main>
+<footer class="footer">
+  <p>By <a href="https://dimqhs.me">Dinmukhammed Arystambek</a></p>
+</footer>
+</div>
+<script src="../site/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* y2k-dot-wave: a field of dots that rolls like a wave. dot-wave.js draws it on a canvas it
+   adds to the block. Without the script the block is the still grey grid of the same pitch,
+   and the script takes that grid away only while dots are really on the canvas (is-live).
+   Nothing here loops: the canvas is the script's, and it comes to rest under reduced motion. */
+.y2k-dot-wave {
+  --height: 320px;                          /* the block's height; 100% when it is a page background */
+  --ground: var(--y2k-page, #0a0a0a);       /* what the dots lie on */
+  --color-1: #ffd84d;                       /* the four spots of the palette: upper left, upper right, */
+  --color-2: #8fd3ff;                       /* lower left, lower right */
+  --color-3: #ffb15e;
+  --color-4: #b8e986;
+  --avoid: none;                            /* a selector: no dots behind that element, e.g. the page's column */
+  --flow: 1600;                             /* ms a new palette takes to flow in */
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--height);
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--ground);
+  background-image: radial-gradient(circle, #242424 1px, transparent 1.4px);
+  background-size: 16px 16px;
+}
+
+.y2k-dot-wave.is-live { background-image: none; }
+
+.y2k-dot-wave__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}

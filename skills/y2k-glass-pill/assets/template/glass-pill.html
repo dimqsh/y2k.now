@@ -1,0 +1,13 @@
+<!-- y2k-glass-pill: a pill of glass with a beam of light running round it. The element may
+     be a <span>, an <a> or a <button>; the piece's script adds the canvas the beam is drawn
+     on (it only decorates, so it is aria-hidden). Without the script it is still a pill of
+     glass with a faint rim.
+     Knobs, as custom properties on the element: --lead (0 to 1, where in the lap this pill's
+     beam starts, so neighbours do not run in step), --lap (2.6s), --edge-left, --edge-top,
+     --edge-right, --edge-bottom (the four colours the beam uncovers).
+     The three below are samples. Replace the words, and point the link at a real page. The
+     button is only there to show a pill as a button: it does nothing until you give it a
+     click handler. -->
+<span class="y2k-glass-pill" data-y2k="glass-pill" style="--lead: 0.5"><span class="y2k-glass-pill__name">Now playing</span></span>
+<button class="y2k-glass-pill" type="button" data-y2k="glass-pill"><svg class="y2k-glass-pill__icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg>Refresh</button>
+<a class="y2k-glass-pill" href="https://example.com/" data-y2k="glass-pill" style="--lead: 0.25">Read the docs</a>

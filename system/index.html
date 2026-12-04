@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System: y2k.now</title>
+<meta name="description" content="The tokens, the four faces and the rules an agent builds the Y2K style by.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../skills/y2k/assets/tokens.css">
+<link rel="stylesheet" href="../site/site.css">
+<!--y2k-assets:start-->
+<link rel="stylesheet" href="../skills/y2k-dot-wave/assets/template/dot-wave.css">
+<script src="../skills/y2k-dot-wave/assets/template/dot-wave.js" defer></script>
+<!--y2k-assets:end-->
+</head>
+<body data-root="../" data-sky="system">
+<div class="site-wave" aria-hidden="true"><!--y2k:dot-wave:start-->
+<!-- y2k-dot-wave: a field of dots that rolls like a wave behind a page. It only decorates, so
+     it is hidden from a screen reader. Load dot-wave.css and dot-wave.js; the script adds the
+     canvas. Without it, this is the still grey grid.
+     Knobs, as custom properties on the block: --height (320px), --ground, --color-1 to
+     --color-4 (the palette), --avoid (a selector: no dots behind that column, e.g. --avoid:
+     .column) and --flow (ms a new palette takes, 1600). A page's stylesheet sets them with a
+     rule that targets the block; the same two exist as data-avoid and data-flow. If a rule on
+     a parent changes them later, call y2k.dotWave.get(block).refresh(). A rule must come after
+     dot-wave.css or be more specific than .y2k-dot-wave (.page .y2k-dot-wave).
+     The worker is the script's own file; if the page bundles scripts, name that file with
+     data-worker="path/to/dot-wave.js" on the block.
+     As the page's own fixed background, give it:
+       style="position: fixed; inset: 0; z-index: -1; --height: 100%"
+     and put it first in <body>. From script: y2k.dotWave.get(block).setPalette([...four
+     colours]) flows the wave into new colours. -->
+<div class="y2k-dot-wave" data-y2k="dot-wave" aria-hidden="true"></div>
+<!--y2k:dot-wave:end--></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="column">
+<header class="top">
+  <a class="mark" href="../">y2k.now</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../">Home</a>
+    <a href="../pieces/">Pieces</a>
+    <a href="../system/" aria-current="page">System</a>
+  </nav>
+</header>
+<main id="main">
+  <h1 class="bar">System</h1>
+  <p class="in soft" style="margin-top:20px;max-width:36em">The system skill is what an agent reads before it builds anything in this style. These are its parts, read from the files themselves: <a href="../skills/y2k/SKILL.md">SKILL.md</a>, <a href="../skills/y2k/assets/tokens.css">tokens.css</a>, <a href="../skills/y2k/references/rules.md">rules.md</a> and <a href="../skills/y2k/references/perf.md">perf.md</a>.</p>
+  <section class="section" aria-labelledby="tokens-title">
+    <h2 class="bar" id="tokens-title">Tokens</h2>
+    <div class="in" data-tokens><p class="miss">The tokens are read from <a href="../skills/y2k/assets/tokens.css">tokens.css</a> when the page loads. Without the script, open the file.</p></div>
+  </section>
+  <section class="section" aria-labelledby="faces-title">
+    <h2 class="bar" id="faces-title">Four faces</h2>
+    <ul class="faces in" data-faces></ul>
+  </section>
+  <section class="section" aria-labelledby="rules-title">
+    <h2 class="bar" id="rules-title">Rules</h2>
+    <div class="in doc" data-rules><p class="miss">The rules are read from <a href="../skills/y2k/references/rules.md">rules.md</a> when the page loads. Without the script, open the file.</p></div>
+  </section>
+</main>
+<footer class="footer">
+  <p>By <a href="https://dimqhs.me">Dinmukhammed Arystambek</a></p>
+</footer>
+</div>
+<script src="../site/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!-- y2k-dot-wave: a field of dots that rolls like a wave behind a page. It only decorates, so
+     it is hidden from a screen reader. Load dot-wave.css and dot-wave.js; the script adds the
+     canvas. Without it, this is the still grey grid.
+     Knobs, as custom properties on the block: --height (320px), --ground, --color-1 to
+     --color-4 (the palette), --avoid (a selector: no dots behind that column, e.g. --avoid:
+     .column) and --flow (ms a new palette takes, 1600). A page's stylesheet sets them with a
+     rule that targets the block; the same two exist as data-avoid and data-flow. If a rule on
+     a parent changes them later, call y2k.dotWave.get(block).refresh(). A rule must come after
+     dot-wave.css or be more specific than .y2k-dot-wave (.page .y2k-dot-wave).
+     The worker is the script's own file; if the page bundles scripts, name that file with
+     data-worker="path/to/dot-wave.js" on the block.
+     As the page's own fixed background, give it:
+       style="position: fixed; inset: 0; z-index: -1; --height: 100%"
+     and put it first in <body>. From script: y2k.dotWave.get(block).setPalette([...four
+     colours]) flows the wave into new colours. -->
+<div class="y2k-dot-wave" data-y2k="dot-wave" aria-hidden="true"></div>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassette: y2k.now</title>
+<meta name="description" content="A compact cassette in 3D that turns under the pointer and keeps a slow sway.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../skills/y2k/assets/tokens.css">
+<link rel="stylesheet" href="../../site/site.css">
+<!--y2k-assets:start-->
+<link rel="stylesheet" href="../../skills/y2k-cassette/assets/template/cassette.css">
+<link rel="stylesheet" href="../../skills/y2k-dot-wave/assets/template/dot-wave.css">
+<script src="../../skills/y2k-cassette/assets/template/cassette.js" defer></script>
+<script src="../../skills/y2k-dot-wave/assets/template/dot-wave.js" defer></script>
+<!--y2k-assets:end-->
+</head>
+<body data-root="../../" data-sky="pieces">
+<div class="site-wave" aria-hidden="true"><!--y2k:dot-wave:start-->
+<!-- y2k-dot-wave: a field of dots that rolls like a wave behind a page. It only decorates, so
+     it is hidden from a screen reader. Load dot-wave.css and dot-wave.js; the script adds the
+     canvas. Without it, this is the still grey grid.
+     Knobs, as custom properties on the block: --height (320px), --ground, --color-1 to
+     --color-4 (the palette), --avoid (a selector: no dots behind that column, e.g. --avoid:
+     .column) and --flow (ms a new palette takes, 1600). A page's stylesheet sets them with a
+     rule that targets the block; the same two exist as data-avoid and data-flow. If a rule on
+     a parent changes them later, call y2k.dotWave.get(block).refresh(). A rule must come after
+     dot-wave.css or be more specific than .y2k-dot-wave (.page .y2k-dot-wave).
+     The worker is the script's own file; if the page bundles scripts, name that file with
+     data-worker="path/to/dot-wave.js" on the block.
+     As the page's own fixed background, give it:
+       style="position: fixed; inset: 0; z-index: -1; --height: 100%"
+     and put it first in <body>. From script: y2k.dotWave.get(block).setPalette([...four
+     colours]) flows the wave into new colours. -->
+<div class="y2k-dot-wave" data-y2k="dot-wave" aria-hidden="true"></div>
+<!--y2k:dot-wave:end--></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="column">
+<header class="top">
+  <a class="mark" href="../../">y2k.now</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../../">Home</a>
+    <a href="../../pieces/" aria-current="page">Pieces</a>
+    <a href="../../system/">System</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="crumb"><a href="../">Pieces</a> / Cassette</p>
+  <div class="head">
+    <h1>Cassette</h1>
+    <p class="lead">A compact cassette in 3D that turns under the pointer and keeps a slow sway.</p>
+    <div class="cmd" data-copy-scope><code data-install="y2k-cassette">npx skills add dimqsh/y2k.now --skill y2k-cassette</code><button class="btn small" type="button" data-copy="install" hidden>Copy skill</button><span class="note" role="status" data-copy-note></span></div>
+    <p class="honest">Run it in the folder of the project that should have the piece. It needs Node.</p>
+  </div>
+  <div class="stage tall" data-flow="col"><!--y2k:cassette:start-->
+<!-- y2k-cassette: a compact cassette in 3D that turns under the pointer (and the arrow keys)
+     and keeps a slow sway. Load cassette.css and cassette.js; the script builds the faces.
+     Without the script the block shows the flat label inside, which says the same words.
+     Knobs, as data-* on the element: data-title, data-time, data-ink (a colour), data-face
+     ("bubble" or "serif"), data-credit, data-note (an empty value shows none), data-run
+     (seconds one side takes to wind), data-intro="none" to skip the first spin. The sample
+     words (Side Project, 3:42, and the credit and note left to their defaults, "Mixtape" and
+     "High bias") are only there to show the piece: put your own. The colour is --ink, left to
+     the stylesheet here; data-ink, if you add it, wins over a stylesheet's --ink. The size
+     is --w on it (a length, 440px at most; not a percentage). A second cassette is another
+     copy of this block with its own words and colour. -->
+<div class="y2k-cassette" data-y2k="cassette" data-title="Side Project" data-time="3:42" data-face="bubble">
+  <p class="y2k-cassette__plain">Side Project <span>3:42</span></p>
+</div>
+<!--y2k:cassette:end--></div>
+  <section data-skill="y2k-cassette" aria-label="About this piece">
+    <div class="switch" data-copy-scope>
+      <div class="tabs" role="tablist" aria-label="View">
+        <button class="tab" role="tab" id="tab-people" type="button" data-view="people" aria-controls="view-people" aria-selected="true">People</button>
+        <button class="tab" role="tab" id="tab-agent" type="button" data-view="agent" aria-controls="view-agent" aria-selected="false" tabindex="-1">Agent</button>
+      </div>
+      <button class="btn small" type="button" data-copy="skill-md" data-done="Copied SKILL.md" hidden>Copy SKILL.md</button>
+      <span class="note" role="status" data-copy-note></span>
+      <a class="raw" href="../../skills/y2k-cassette/SKILL.md">Raw SKILL.md</a>
+    </div>
+    <div class="view doc" id="view-people" role="tabpanel" aria-labelledby="tab-people"><p class="soft">The notes of this piece are one file, <a href="../../skills/y2k-cassette/SKILL.md">skills/y2k-cassette/SKILL.md</a>. This view shows it set out for reading once the page has loaded it.</p></div>
+    <div class="view" id="view-agent" role="tabpanel" aria-labelledby="tab-agent" hidden><p class="soft">The text an agent reads is the file <a href="../../skills/y2k-cassette/SKILL.md">skills/y2k-cassette/SKILL.md</a>.</p></div>
+  </section>
+</main>
+<footer class="footer">
+  <p>By <a href="https://dimqhs.me">Dinmukhammed Arystambek</a></p>
+</footer>
+</div>
+<script src="../../site/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* y2k-star-sticker: a die-cut star sticker with a glyph on it. The wrapper bobs and the
+   picture inside keeps its shadow: a filter on what moves runs again on every frame, on a
+   still child it is drawn once, and the compositor only moves the finished sticker. (A
+   wrapper, not the svg itself: the browser cannot move an svg by translate or rotate
+   without redrawing it.) */
+
+/* The sprite is a box of nothing: it holds shapes for <use>, it shows no pixel. */
+.y2k-star-sticker-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* A row of stickers, for the demo; a page lays its own out. */
+.y2k-star-sticker-set {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px 28px;
+  padding: 12px;
+}
+
+.y2k-star-sticker {
+  --color: var(--y2k-pink, #ff4fa3);  /* the star's colour (the glyph stays white, inked) */
+  --size: 76px;                       /* its width, the star is square */
+  --turn: 0deg;                       /* how far it is turned, as stuck on */
+  --delay: 0s;                        /* start of the bob; negative keeps neighbours apart */
+  --k: 1;                             /* scale of the size, 0.74 on a phone */
+  display: inline-block;
+  flex: none;
+  width: calc(var(--size) * var(--k));
+  rotate: var(--turn);
+}
+
+/* Stuck at a place inside a positioned parent: --x and --y, as shares of the parent. */
+.y2k-star-sticker.is-placed {
+  position: absolute;
+  left: var(--x, 0);
+  top: var(--y, 0);
+}
+
+.y2k-star-sticker__bob {
+  display: block;
+  animation: y2k-star-sticker-bob 3.4s ease-in-out var(--delay) infinite;
+}
+
+.y2k-star-sticker__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+}
+
+/* A sticker that is waiting stands where it is: paused, not removed, so it keeps its layer. */
+.y2k-star-sticker.is-paused .y2k-star-sticker__bob { animation-play-state: paused; }
+
+@keyframes y2k-star-sticker-bob {
+  50% { translate: 0 -8px; rotate: 7deg; }
+}
+
+@media (max-width: 640px) {
+  .y2k-star-sticker { --k: 0.74; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .y2k-star-sticker__bob { animation: none; }
+}

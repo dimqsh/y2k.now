@@ -1,0 +1,52 @@
+/* y2k tokens. Every piece reads these with a fallback, so a piece works without this
+   file; with it, a project changes the whole kit in one place. The comment after a token
+   says what it is for. */
+:root {
+  /* The page is near black, so the light has something to show against. */
+  --y2k-page: #0a0a0a;    /* behind everything */
+  --y2k-paper: #0e0e0e;   /* a column or a card on the page */
+  --y2k-band: #141414;    /* a title band on the paper */
+  --y2k-ink: #ededed;     /* text */
+  --y2k-soft: #cdcdcd;    /* text that steps back */
+  --y2k-muted: #8f8f8f;   /* labels, numbers */
+  --y2k-line: #2a2a2a;    /* a solid rule */
+  --y2k-dash: #343434;    /* a dashed rule */
+  --y2k-focus: #ff9ad5;   /* the focus ring */
+
+  /* The four lights. In this order round an object: left, top, right, bottom. */
+  --y2k-pink: #ff4fa3;
+  --y2k-yellow: #ffd36b;
+  --y2k-cyan: #6bf0ff;
+  --y2k-violet: #b48cff;
+
+  /* The same four as paler light, for a holographic fill: use them in this order and end
+     on the first, so the fill can slide or turn without a seam. */
+  --y2k-holo-1: #ff9ad5;
+  --y2k-holo-2: #fff3a6;
+  --y2k-holo-3: #9ff0ff;
+  --y2k-holo-4: #d4b3ff;
+
+  /* Glitter plastic, lit from the upper left: light, body, shade. */
+  --y2k-shell-1: #ffb3d9;
+  --y2k-shell-2: #ff6fb6;
+  --y2k-shell-3: #e93f92;
+
+  /* A small screen of that time. */
+  --y2k-screen-1: #0b1f3a;
+  --y2k-screen-2: #17417a;
+
+  /* Glass on a dark page: a tint, a gloss on its upper half, a bright upper lip. */
+  --y2k-glass: rgba(14, 14, 16, 0.32);
+  --y2k-gloss: rgba(255, 255, 255, 0.2);
+  --y2k-lip: rgba(255, 255, 255, 0.34);
+
+  /* Four faces, one job each. No font is bundled: the first name is the kit's own choice,
+     the rest is what a system has. */
+  --y2k-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;   /* text */
+  --y2k-serif: 'Instrument Serif', Georgia, serif;                        /* titles, in italic */
+  --y2k-round: 'M PLUS Rounded 1c', 'Arial Rounded MT Bold', system-ui, sans-serif; /* big soft words, 900 */
+  --y2k-bubble: 'Rubik Bubbles', 'Arial Rounded MT Bold', system-ui, sans-serif;    /* labels on objects */
+
+  /* Time. */
+  --y2k-lap: 2.6s;        /* a light once round an object */
+}

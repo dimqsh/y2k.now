@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star sticker: y2k.now</title>
+<meta name="description" content="A die-cut star sticker with a white glyph on top, bobbing a little.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../skills/y2k/assets/tokens.css">
+<link rel="stylesheet" href="../../site/site.css">
+<!--y2k-assets:start-->
+<link rel="stylesheet" href="../../skills/y2k-dot-wave/assets/template/dot-wave.css">
+<link rel="stylesheet" href="../../skills/y2k-star-sticker/assets/template/star-sticker.css">
+<script src="../../skills/y2k-dot-wave/assets/template/dot-wave.js" defer></script>
+<!--y2k-assets:end-->
+</head>
+<body data-root="../../" data-sky="pieces">
+<div class="site-wave" aria-hidden="true"><!--y2k:dot-wave:start-->
+<!-- y2k-dot-wave: a field of dots that rolls like a wave behind a page. It only decorates, so
+     it is hidden from a screen reader. Load dot-wave.css and dot-wave.js; the script adds the
+     canvas. Without it, this is the still grey grid.
+     Knobs, as custom properties on the block: --height (320px), --ground, --color-1 to
+     --color-4 (the palette), --avoid (a selector: no dots behind that column, e.g. --avoid:
+     .column) and --flow (ms a new palette takes, 1600). A page's stylesheet sets them with a
+     rule that targets the block; the same two exist as data-avoid and data-flow. If a rule on
+     a parent changes them later, call y2k.dotWave.get(block).refresh(). A rule must come after
+     dot-wave.css or be more specific than .y2k-dot-wave (.page .y2k-dot-wave).
+     The worker is the script's own file; if the page bundles scripts, name that file with
+     data-worker="path/to/dot-wave.js" on the block.
+     As the page's own fixed background, give it:
+       style="position: fixed; inset: 0; z-index: -1; --height: 100%"
+     and put it first in <body>. From script: y2k.dotWave.get(block).setPalette([...four
+     colours]) flows the wave into new colours. -->
+<div class="y2k-dot-wave" data-y2k="dot-wave" aria-hidden="true"></div>
+<!--y2k:dot-wave:end--></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="column">
+<header class="top">
+  <a class="mark" href="../../">y2k.now</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../../">Home</a>
+    <a href="../../pieces/" aria-current="page">Pieces</a>
+    <a href="../../system/">System</a>
+  </nav>
+</header>
+<main id="main">
+  <p class="crumb"><a href="../">Pieces</a> / Star sticker</p>
+  <div class="head">
+    <h1>Star sticker</h1>
+    <p class="lead">A die-cut star sticker with a white glyph on top, bobbing a little.</p>
+    <div class="cmd" data-copy-scope><code data-install="y2k-star-sticker">npx skills add dimqsh/y2k.now --skill y2k-star-sticker</code><button class="btn small" type="button" data-copy="install" hidden>Copy skill</button><span class="note" role="status" data-copy-note></span></div>
+    <p class="honest">Run it in the folder of the project that should have the piece. It needs Node.</p>
+  </div>
+  <div class="stage tall" data-flow="col"><!--y2k:star-sticker:start-->
+<!-- y2k-star-sticker: die-cut star stickers, each with a white glyph on top. They only
+     decorate, so they are hidden from a screen reader.
+     The sprite (the first <svg>) goes on a page ONCE, anywhere in <body>. If it is pasted
+     twice nothing breaks: the copies are identical and a <use> takes the first one.
+     Knobs, as custom properties in the sticker's style attribute: --color (the star's
+     colour), --size (76px), --turn (0deg), --delay (the bob's start, a negative time keeps
+     neighbours out of step), and --x, --y with the class is-placed to put it inside a
+     positioned parent. Glyphs: heart, at, note, bolt, peace, smile.
+     The row at the end (y2k-star-sticker-set) is here only to show the six: keep the
+     sprite, take the stickers you want out of the row, and lay them out your own way. -->
+<svg class="y2k-star-sticker-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <pattern id="y2k-star-sticker-halftone" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#000"/></pattern>
+  <symbol id="y2k-star-sticker-star" viewBox="-6 -6 112 112">
+    <path d="M50 7 L62.3 36 L93.7 38.8 L70 59.5 L77 90.2 L50 74 L23 90.2 L30 59.5 L6.3 38.8 L37.7 36 Z" fill="#fff" stroke="#fff" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M50 7 L62.3 36 L93.7 38.8 L70 59.5 L77 90.2 L50 74 L23 90.2 L30 59.5 L6.3 38.8 L37.7 36 Z" style="fill: var(--color, #ff4fa3)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M50 74 L77 90.2 L70 59.5 L93.7 38.8 L62.3 36 L50 52 Z" fill="url(#y2k-star-sticker-halftone)" opacity="0.2"/>
+    <ellipse cx="38" cy="34" rx="10" ry="4.5" transform="rotate(-30 38 34)" fill="#fff" opacity="0.75"/>
+  </symbol>
+  <symbol id="y2k-star-sticker-heart" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><path d="M50 70C32 58 33 42 42 41c4-.5 7 2 8 5 1-3 4-5.5 8-5 9 1 10 17-8 29Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></g></symbol>
+  <!-- The @ is text, set in the kit's rounded face; without that font the fallback stack draws it. -->
+  <symbol id="y2k-star-sticker-at" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><text x="50" y="67" text-anchor="middle" style="font-family: var(--y2k-round, 'M PLUS Rounded 1c', 'Arial Rounded MT Bold', system-ui, sans-serif)" font-weight="900" font-size="36" fill="#fff" stroke="#111" stroke-width="3.5" paint-order="stroke">@</text></g></symbol>
+  <symbol id="y2k-star-sticker-note" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><path d="M51 38v24.5a7 5.5-20 1 1-4-4.8V35l13 4.5v7Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></g></symbol>
+  <symbol id="y2k-star-sticker-bolt" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><path d="M55 34 41 57h9l-5 17 16-25h-9Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></g></symbol>
+  <symbol id="y2k-star-sticker-peace" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><g fill="none" stroke-linecap="round"><g stroke="#111" stroke-width="9"><circle cx="50" cy="56" r="14"/><path d="M50 42v28M50 56 40 66M50 56l10 10"/></g><g stroke="#fff" stroke-width="4.5"><circle cx="50" cy="56" r="14"/><path d="M50 42v28M50 56 40 66M50 56l10 10"/></g></g></g></symbol>
+  <symbol id="y2k-star-sticker-smile" viewBox="-6 -6 112 112"><g transform="translate(50 56) scale(1.28) translate(-50 -56)"><circle cx="50" cy="56" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><ellipse cx="44.5" cy="52" rx="2" ry="3" fill="#111"/><ellipse cx="55.5" cy="52" rx="2" ry="3" fill="#111"/><path d="M42.5 59q7.5 7 15 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></g></symbol>
+</svg>
+
+<div class="y2k-star-sticker-set">
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #ff4fa3; --size: 76px; --turn: -12deg; --delay: 0s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-heart"/></svg></span></span>
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #ffd23f; --size: 60px; --turn: 10deg; --delay: -1.2s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-at"/></svg></span></span>
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #9b7bff; --size: 56px; --turn: 14deg; --delay: -2.1s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-note"/></svg></span></span>
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #ffd23f; --size: 72px; --turn: -10deg; --delay: -0.6s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-bolt"/></svg></span></span>
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #5ee7ff; --size: 80px; --turn: -8deg; --delay: -0.3s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-peace"/></svg></span></span>
+  <span class="y2k-star-sticker" aria-hidden="true" style="--color: #ff4fa3; --size: 62px; --turn: 12deg; --delay: -1.4s"><span class="y2k-star-sticker__bob"><svg class="y2k-star-sticker__art" viewBox="-6 -6 112 112" focusable="false"><use href="#y2k-star-sticker-star"/><use href="#y2k-star-sticker-smile"/></svg></span></span>
+</div>
+<!--y2k:star-sticker:end--></div>
+  <section data-skill="y2k-star-sticker" aria-label="About this piece">
+    <div class="switch" data-copy-scope>
+      <div class="tabs" role="tablist" aria-label="View">
+        <button class="tab" role="tab" id="tab-people" type="button" data-view="people" aria-controls="view-people" aria-selected="true">People</button>
+        <button class="tab" role="tab" id="tab-agent" type="button" data-view="agent" aria-controls="view-agent" aria-selected="false" tabindex="-1">Agent</button>
+      </div>
+      <button class="btn small" type="button" data-copy="skill-md" data-done="Copied SKILL.md" hidden>Copy SKILL.md</button>
+      <span class="note" role="status" data-copy-note></span>
+      <a class="raw" href="../../skills/y2k-star-sticker/SKILL.md">Raw SKILL.md</a>
+    </div>
+    <div class="view doc" id="view-people" role="tabpanel" aria-labelledby="tab-people"><p class="soft">The notes of this piece are one file, <a href="../../skills/y2k-star-sticker/SKILL.md">skills/y2k-star-sticker/SKILL.md</a>. This view shows it set out for reading once the page has loaded it.</p></div>
+    <div class="view" id="view-agent" role="tabpanel" aria-labelledby="tab-agent" hidden><p class="soft">The text an agent reads is the file <a href="../../skills/y2k-star-sticker/SKILL.md">skills/y2k-star-sticker/SKILL.md</a>.</p></div>
+  </section>
+</main>
+<footer class="footer">
+  <p>By <a href="https://dimqhs.me">Dinmukhammed Arystambek</a></p>
+</footer>
+</div>
+<script src="../../site/site.js" defer></script>
+</body>
+</html>

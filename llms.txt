@@ -1,0 +1,41 @@
+# y2k.now
+
+> Free Y2K pieces for coding agents. Each one is an agent skill with a plain HTML, CSS and JS
+> template, and installs with one command. By Dinmukhammed Arystambek (https://dimqhs.me).
+> The pieces come from his own page, in near black with glass, glitter, die-cut stickers, a
+> flip phone and a cassette. No build, no packages, no framework.
+
+## Install
+
+- One piece: `npx skills add dimqsh/y2k.now --skill y2k-<name>`
+- The system skill (read this first): `npx skills add dimqsh/y2k.now --skill y2k`
+- Everything: `npx skills add dimqsh/y2k.now`
+
+## The system
+
+- skills/y2k/SKILL.md: how to build in this style: the steps of a task, what to refuse, when to ask.
+- skills/y2k/references/rules.md: the rules, each with an id, `y2k-<topic>-<name> MUST|NEVER|SHOULD ...`.
+- skills/y2k/assets/tokens.css: every `--y2k-*` token and what it is for.
+- skills/y2k/references/perf.md: the performance contract every piece keeps.
+
+## The pieces
+
+Each piece is a folder with `SKILL.md` (what to build, a workflow, FIXED, VARIABLE, accessibility),
+`assets/template/` (`<name>.html`, `<name>.css`, and `<name>.js` when it has a script),
+`references/perf.md` and `scripts/check.mjs`. Copy the template, change only what VARIABLE lists,
+run `node scripts/check.mjs <folder>` until it prints ok.
+
+- y2k-cd: skills/y2k-cd/SKILL.md. A small compact disc that turns, a rainbow going round it.
+- y2k-glass-pill: skills/y2k-glass-pill/SKILL.md. A pill of glass with a beam of light running round it.
+- y2k-glitter-text: skills/y2k-glitter-text/SKILL.md. Words in a holographic fill under glitter specks.
+- y2k-dot-wave: skills/y2k-dot-wave/SKILL.md. A field of dots that rolls like a wave behind a page.
+- y2k-star-sticker: skills/y2k-star-sticker/SKILL.md. Die-cut star stickers with a glyph, bobbing.
+- y2k-flip-phone: skills/y2k-flip-phone/SKILL.md. A pink flip phone whose screen is a list of contacts.
+- y2k-cassette: skills/y2k-cassette/SKILL.md. A compact cassette in 3D that turns under the pointer.
+
+## The site
+
+- Pages: index.html (home), pieces/ (a card per piece, each running live), pieces/<name>/ (the piece, with
+  a People view and an Agent view; the Agent view is the SKILL.md as is), system/ (tokens, faces, rules).
+- To read a piece as an agent, open skills/y2k-<name>/SKILL.md directly: it is the single source of the words.
+- The site needs a web server (`python3 scripts/serve.py`): from `file://` its links to a folder show a folder listing. The pieces' templates work from disk.

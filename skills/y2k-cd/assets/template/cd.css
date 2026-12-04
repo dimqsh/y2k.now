@@ -1,0 +1,32 @@
+/* y2k-cd: a small compact disc that turns, its rainbow going round like light on the
+   data side of a CD. A finished picture that rotates as a whole: the compositor turns it,
+   nothing is repainted. */
+.y2k-cd {
+  --size: 18px;                        /* the disc's diameter */
+  --lap: 5s;                           /* one turn */
+  --hole: var(--y2k-paper, #0e0e0e);   /* what is behind the disc, seen through its hole */
+  display: inline-block;
+  flex: none;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* From the middle out: the hole, the clear ring of the hub, the rainbow. The stops are
+     shares of the radius, so the disc keeps its proportions at any size; each edge is one
+     pixel wide, so it stays sharp on a big disc too. */
+  background:
+    radial-gradient(closest-side, var(--hole) 0 22%, rgba(255, 255, 255, 0.75) calc(22% + 1px) 50%, transparent calc(50% + 1px)),
+    conic-gradient(var(--y2k-holo-1, #ff9ad5), var(--y2k-holo-2, #fff3a6), var(--y2k-holo-3, #9ff0ff), var(--y2k-holo-4, #d4b3ff), var(--y2k-holo-1, #ff9ad5));
+  vertical-align: -0.15em;
+  animation: y2k-cd-turn var(--lap) linear infinite;
+}
+
+/* A disc that is waiting: it stands still where it is. */
+.y2k-cd.is-paused { animation-play-state: paused; }
+
+@keyframes y2k-cd-turn {
+  to { rotate: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .y2k-cd { animation: none; }
+}

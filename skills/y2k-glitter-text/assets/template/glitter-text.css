@@ -1,0 +1,86 @@
+/* y2k-glitter-text: words filled with a holographic gradient under glitter specks, with a
+   pink and cyan split on their edges. Two sizes of one block: the name (a line of Instrument
+   Serif italic) and the big word (`--big`, M PLUS Rounded 900).
+
+   The fill is a background clipped to the letters. Two layers: the specks (a 96-unit tile
+   drawn as an SVG inside this file, so the piece ships no picture) over the rainbow. The
+   edge split is two one-pixel drop shadows, one pink and one cyan, a pixel either side. */
+
+/* y2k-repaints: y2k-glitter-text-glitter: the specks slide inside the clipped letters, in 7 steps, so the letters repaint 7 times in 1.4s and not on every frame */
+/* y2k-repaints: y2k-glitter-text-shine: the rainbow slides inside the clipped letters, one lap in 7s, 64px of specks moving with it */
+.y2k-glitter-text {
+  --size: 36px;                                          /* the font size */
+  --tile: 48px;                                          /* the size of one speck tile */
+  --lap: 1.4s;                                           /* time of one slide of the specks */
+  --edge: 1px;                                           /* how far the pink and cyan edges stand off the letters */
+  --edge-a: rgba(255, 40, 140, 0.75);                    /* the edge on the right */
+  --edge-b: rgba(40, 200, 255, 0.75);                    /* the edge on the left */
+  --specks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath fill='%2396f0ff' fill-opacity='.6' d='M17 51h1v1h-1zM68 82h1v1h-1zM54 41h1v1h-1zM57 21h1v1h-1zM12 78h1v1h-1zM53 92h1v1h-1zM16 53h1v1h-1zM91 87h1v1h-1zM53 46h1v1h-1zM2 11h1v1h-1zM48 68h1v1h-1zM47 20h1v1h-1zM13 94h1v1h-1zM90 22h1v1h-1zM44 44h1v1h-1zM47 51h1v1h-1zM91 75h1v1h-1zM46 16h1v1h-1zM60 12h2v1h-2zM18 18h1v2h-1zM16 29h2v1h1v1h-3z'/%3E%3Cpath fill='%2396f0ff' fill-opacity='.8' d='M32 90h1v1h-1zM28 26h1v1h-1zM3 15h1v1h-1zM95 51h1v1h-1zM90 64h1v1h-1zM55 82h1v1h-1zM64 21h1v1h-1zM80 0h1v1h-1zM52 18h1v1h-1zM83 84h1v1h-1zM80 60h1v1h-1zM79 78h1v1h-1zM88 93h1v1h-1zM70 15h1v1h-1zM10 44h1v1h-1zM56 47h1v1h-1zM6 47h1v1h-1zM60 67h1v1h-1zM18 32h1v1h-1zM4 11h1v1h-1zM17 11h1v1h-1zM65 38h2v2h-2zM8 40h2v1h-2zM70 12h2v1h-2zM45 63h2v1h1v1h-3zM18 83h3v2h-3z'/%3E%3Cpath fill='%2396f0ff' d='M43 65h1v1h-1zM53 4h1v1h-1zM47 41h1v1h-1zM52 62h1v1h-1zM46 72h1v1h-1zM91 9h1v1h-1zM58 17h1v1h-1zM33 20h1v1h-1zM80 71h1v1h-1zM73 17h1v1h-1zM58 63h1v1h-1zM62 16h1v1h-1zM13 40h1v1h-1zM59 55h1v1h-1zM3 6h1v1h-1zM45 69h1v1h-1zM28 81h1v1h-1zM49 28h1v1h-1zM13 76h1v1h-1zM32 44h1v1h-1zM63 62h2v2h-2zM5 89h2v2h-2zM49 80h2v2h-2zM46 43h2v2h-2zM94 62h2v2h-2zM85 34h2v2h-2zM76 9h2v1h-2zM23 38h2v1h-2zM15 80h2v1h1v1h-3z'/%3E%3Cpath fill='%23cdaaff' fill-opacity='.6' d='M3 26h1v1h-1zM36 13h1v1h-1zM48 39h1v1h-1zM30 93h1v1h-1zM25 23h1v1h-1zM77 70h1v1h-1zM82 44h1v1h-1zM17 37h1v1h-1zM29 39h1v1h-1zM21 40h1v1h-1zM93 83h1v1h-1zM85 62h1v1h-1zM75 43h1v1h-1zM66 85h1v1h-1zM14 33h1v1h-1zM67 12h2v2h-2zM14 65h2v1h-2zM66 3h2v1h-2zM92 45h1v2h-1z'/%3E%3Cpath fill='%23cdaaff' fill-opacity='.8' d='M1 77h1v1h-1zM22 69h1v1h-1zM50 21h1v1h-1zM23 2h1v1h-1zM33 64h1v1h-1zM93 79h1v1h-1zM37 71h1v1h-1zM15 56h1v1h-1zM63 23h1v1h-1zM1 17h1v1h-1zM53 78h1v1h-1zM0 33h1v1h-1zM34 80h1v1h-1zM0 68h1v1h-1zM75 52h1v1h-1zM45 3h1v1h-1zM14 60h1v1h-1zM40 58h1v1h-1zM75 23h1v1h-1zM48 54h1v1h-1zM12 59h1v1h-1zM72 4h1v1h-1zM24 5h1v1h-1zM80 31h2v2h-2zM80 86h2v2h-2zM22 46h2v2h-2zM13 30h2v2h-2zM10 75h2v2h-2zM84 72h2v1h-2zM27 30h2v1h1v1h-3z'/%3E%3Cpath fill='%23cdaaff' d='M14 74h1v1h-1zM10 25h1v1h-1zM72 58h1v1h-1zM21 16h1v1h-1zM69 30h1v1h-1zM54 27h1v1h-1zM48 58h1v1h-1zM37 61h1v1h-1zM26 25h1v1h-1zM10 83h1v1h-1zM82 13h1v1h-1zM19 26h1v1h-1zM95 7h1v1h-1zM57 41h2v2h-2zM60 33h2v2h-2zM69 17h1v3h-2v-2h1zM8 77h1v3h-2v-2h1zM61 85h2v1h-1v1h-1z'/%3E%3Cpath fill='%23ff78b4' fill-opacity='.6' d='M57 6h1v1h-1zM43 15h1v1h-1zM63 28h1v1h-1zM46 24h1v1h-1zM52 82h1v1h-1zM64 36h1v1h-1zM6 22h1v1h-1zM42 46h1v1h-1zM48 23h1v1h-1zM95 45h1v1h-1zM70 87h1v1h-1zM53 70h1v1h-1zM87 53h1v1h-1zM2 39h1v1h-1zM12 20h1v1h-1zM66 79h2v2h-2zM36 88h2v2h-2zM54 75h2v2h-2zM93 14h2v1h-2zM21 7h1v2h-1zM32 11h1v3h-2v-2h1zM46 90h3v2h-3zM7 28h2v1h-1v1h-1z'/%3E%3Cpath fill='%23ff78b4' fill-opacity='.8' d='M28 93h1v1h-1zM15 36h1v1h-1zM38 5h1v1h-1zM91 13h1v1h-1zM95 58h1v1h-1zM79 6h1v1h-1zM93 6h1v1h-1zM42 27h1v1h-1zM63 70h1v1h-1zM63 66h1v1h-1zM30 44h1v1h-1zM34 61h1v1h-1zM11 72h1v1h-1zM14 89h1v1h-1zM51 89h2v2h-2zM10 8h2v1h1v1h-3z'/%3E%3Cpath fill='%23ff78b4' d='M0 10h1v1h-1zM38 56h1v1h-1zM41 67h1v1h-1zM85 82h1v1h-1zM12 57h1v1h-1zM58 53h1v1h-1zM65 55h1v1h-1zM42 9h1v1h-1zM17 68h1v1h-1zM17 87h1v1h-1zM87 26h1v1h-1zM55 17h1v1h-1zM5 72h1v1h-1zM32 69h1v1h-1zM25 46h1v1h-1zM39 36h1v1h-1zM89 56h2v2h-2zM90 6h2v2h-2zM25 40h2v2h-2zM92 57h2v2h-2zM5 65h2v2h-2zM54 0h2v2h-2z'/%3E%3Cpath fill='%23ff96d6' fill-opacity='.6' d='M39 31h1v1h-1zM36 58h1v1h-1zM44 25h1v1h-1zM39 51h1v1h-1zM37 38h1v1h-1zM16 47h1v1h-1zM69 40h1v1h-1zM44 60h1v1h-1zM57 32h1v1h-1zM34 5h1v1h-1zM72 46h1v1h-1zM93 75h1v1h-1zM90 79h1v1h-1zM53 8h1v1h-1zM26 5h1v1h-1zM34 94h1v1h-1zM13 62h2v2h-2zM56 14h2v2h-2zM82 2h2v2h-2zM8 72h2v2h-2zM9 91h2v1h-2zM93 11h2v1h-2zM23 17h2v1h1v1h-3z'/%3E%3Cpath fill='%23ff96d6' fill-opacity='.8' d='M83 18h1v1h-1zM11 69h1v1h-1zM77 65h1v1h-1zM95 19h1v1h-1zM7 10h1v1h-1zM61 55h1v1h-1zM46 53h1v1h-1zM75 40h1v1h-1zM79 23h1v1h-1zM10 18h1v1h-1zM53 22h1v1h-1zM71 23h1v1h-1zM26 88h1v1h-1zM2 19h1v1h-1zM55 87h1v1h-1zM73 9h1v1h-1zM74 94h1v1h-1zM59 30h1v1h-1zM72 40h1v1h-1zM61 48h1v1h-1zM20 4h1v1h-1zM90 31h2v2h-2zM73 81h2v2h-2zM31 81h2v2h-2zM15 39h2v2h-2zM90 36h2v2h-2zM33 16h2v2h-2zM49 16h2v2h-2zM55 43h1v2h-1zM76 88h1v2h-1z'/%3E%3Cpath fill='%23ff96d6' d='M19 2h1v1h-1zM30 2h1v1h-1zM8 64h1v1h-1zM26 73h1v1h-1zM37 77h1v1h-1zM80 41h1v1h-1zM70 50h1v1h-1zM23 80h1v1h-1zM1 25h1v1h-1zM39 28h1v1h-1zM90 27h1v1h-1zM3 89h1v1h-1zM76 6h1v1h-1zM94 81h1v1h-1zM11 89h1v1h-1zM20 58h2v2h-2zM85 2h2v2h-2zM40 62h2v2h-2zM16 71h2v2h-2zM36 48h1v2h-1zM42 38h1v2h-1zM66 87h1v3h-2v-2h1z'/%3E%3Cpath fill='%23fff096' fill-opacity='.6' d='M61 18h1v1h-1zM81 53h1v1h-1zM67 33h1v1h-1zM11 1h1v1h-1zM68 53h1v1h-1zM59 1h1v1h-1zM28 36h1v1h-1zM15 44h1v1h-1zM69 66h1v1h-1zM81 9h1v1h-1zM72 54h3v2h-3z'/%3E%3Cpath fill='%23fff096' fill-opacity='.8' d='M91 43h1v1h-1zM72 95h1v1h-1zM83 55h1v1h-1zM33 30h1v1h-1zM50 84h1v1h-1zM60 3h1v1h-1zM40 84h1v1h-1zM50 58h1v1h-1zM4 21h1v1h-1zM53 80h1v1h-1zM62 2h1v1h-1zM36 21h1v1h-1zM7 3h1v1h-1zM77 37h1v1h-1zM41 13h1v1h-1zM78 17h1v1h-1zM54 57h1v1h-1zM71 29h1v1h-1zM95 25h1v1h-1zM93 42h1v1h-1zM37 3h1v1h-1zM79 56h1v1h-1zM28 42h1v1h-1zM89 82h2v2h-2zM43 55h2v2h-2zM88 70h2v2h-2zM85 65h1v2h-1zM74 35h1v2h-1zM86 17h1v2h-1zM21 10h1v2h-1zM62 73h1v2h-1z'/%3E%3Cpath fill='%23fff096' d='M9 13h1v1h-1zM23 76h1v1h-1zM20 64h1v1h-1zM64 77h1v1h-1zM52 85h1v1h-1zM75 49h1v1h-1zM13 45h1v1h-1zM70 74h1v1h-1zM60 10h1v1h-1zM49 71h1v1h-1zM14 49h1v1h-1zM66 63h1v1h-1zM91 24h1v1h-1zM69 36h1v1h-1zM84 41h2v2h-2zM65 67h2v2h-2zM46 60h2v2h-2zM13 2h2v2h-2zM70 32h3v2h-3zM88 88h2v1h-1v1h-1z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.6' d='M56 24h1v1h-1zM59 78h1v1h-1zM72 76h1v1h-1zM29 49h1v1h-1zM59 91h1v1h-1zM36 19h1v1h-1zM19 24h1v1h-1zM89 53h1v1h-1zM92 34h1v1h-1zM76 11h1v1h-1zM61 78h1v1h-1zM93 52h1v1h-1zM20 50h1v1h-1zM15 25h1v1h-1zM43 4h1v1h-1zM95 38h1v1h-1zM47 32h1v1h-1zM62 51h1v1h-1zM60 44h2v2h-2zM55 36h2v2h-2zM37 82h2v2h-2zM84 78h2v2h-2zM28 52h2v2h-2zM48 12h2v2h-2zM17 15h2v1h-2z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.8' d='M5 13h1v1h-1zM28 77h1v1h-1zM4 29h1v1h-1zM67 0h1v1h-1zM10 6h1v1h-1zM36 56h1v1h-1zM78 51h1v1h-1zM85 59h1v1h-1zM16 78h1v1h-1zM18 56h1v1h-1zM7 87h1v1h-1zM33 36h1v1h-1zM86 69h1v1h-1zM1 74h1v1h-1zM93 2h1v1h-1zM83 86h1v1h-1zM31 41h1v1h-1zM95 41h1v1h-1zM34 11h1v1h-1zM10 50h1v1h-1zM43 86h1v1h-1zM55 89h1v1h-1zM53 73h1v1h-1zM94 89h2v2h-2zM3 50h2v2h-2zM79 62h2v2h-2zM28 66h2v2h-2zM74 74h2v2h-2zM72 14h2v2h-2zM39 95h2v1h-2z'/%3E%3Cpath fill='%23ffffff' d='M6 42h1v1h-1zM20 30h1v1h-1zM92 91h1v1h-1zM90 46h1v1h-1zM25 0h1v1h-1zM68 42h1v1h-1zM5 32h1v1h-1zM14 8h1v1h-1zM55 85h1v1h-1zM21 90h1v1h-1zM58 25h1v1h-1zM57 34h1v1h-1zM53 49h1v1h-1zM9 55h1v1h-1zM90 34h1v1h-1zM32 52h2v2h-2zM0 71h2v2h-2zM84 7h2v2h-2zM32 72h1v3h-1zM31 73h3v1h-3zM2 55h1v3h-1zM1 56h3v1h-3zM77 27h1v3h-1zM76 28h3v1h-3zM7 68h1v3h-1zM6 69h3v1h-3zM47 85h1v3h-1zM46 86h3v1h-3zM22 22h1v3h-1zM21 23h3v1h-3zM82 92h1v3h-1zM81 93h3v1h-3zM24 60h1v3h-1zM23 61h3v1h-3zM24 50h1v3h-1zM23 51h3v1h-3zM66 49h1v3h-1zM65 50h3v1h-3zM13 84h1v3h-1zM12 85h3v1h-3zM26 77h1v3h-2v-2h1z'/%3E%3C/svg%3E");
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 3px 4px 0;
+  color: var(--y2k-pink, #ff4fa3);                       /* seen only where background-clip: text is missing */
+  font: italic 400 var(--size)/1 var(--y2k-serif, 'Instrument Serif', Georgia, serif);
+  background:
+    var(--specks) 0 0 / var(--tile) var(--tile),
+    linear-gradient(100deg, var(--y2k-holo-1, #ff9ad5) 0%, var(--y2k-holo-2, #fff3a6) 28%, var(--y2k-holo-3, #9ff0ff) 52%, var(--y2k-holo-4, #d4b3ff) 76%, var(--y2k-holo-1, #ff9ad5) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(var(--edge) 0 0 var(--edge-a)) drop-shadow(calc(var(--edge) * -1) 0 0 var(--edge-b));
+  animation: y2k-glitter-text-glitter var(--lap) steps(7) infinite;
+}
+
+/* The big word: wider gradient that slides, bigger specks, a wider split. */
+.y2k-glitter-text--big {
+  --size: 84px;
+  --tile: 64px;
+  --lap: 7s;
+  --edge: 2px;
+  --edge-a: rgba(255, 40, 140, 0.85);
+  --edge-b: rgba(40, 200, 255, 0.85);
+  padding: 0 4px 6px 0;
+  font: 900 var(--size)/1 var(--y2k-round, 'M PLUS Rounded 1c', 'Arial Rounded MT Bold', system-ui, sans-serif);
+  letter-spacing: -0.02em;
+  background:
+    var(--specks) 0 0 / var(--tile) var(--tile),
+    linear-gradient(100deg, var(--y2k-pink, #ff4fa3) 0%, var(--y2k-holo-1, #ff9ad5) 18%, var(--y2k-holo-2, #fff3a6) 36%, var(--y2k-holo-3, #9ff0ff) 54%, var(--y2k-holo-4, #d4b3ff) 72%, var(--y2k-pink, #ff4fa3) 90%, var(--y2k-holo-1, #ff9ad5) 100%) 0 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: y2k-glitter-text-shine var(--lap) linear infinite;
+}
+
+/* On a phone the words are smaller; the specks and the split stay as they are. */
+@media (max-width: 640px) {
+  .y2k-glitter-text { --size: 30px; }
+  .y2k-glitter-text--big { --size: 46px; }
+}
+
+/* A word that is waiting: it stays where it is. */
+.y2k-glitter-text.is-paused { animation-play-state: paused; }
+
+@keyframes y2k-glitter-text-glitter {
+  to { background-position: 48px 32px, 0 0; }
+}
+
+@keyframes y2k-glitter-text-shine {
+  to { background-position: 64px 48px, -200% 0; }
+}
+
+/* A high-contrast mode drops backgrounds, which would leave transparent letters. */
+@media (forced-colors: active) {
+  .y2k-glitter-text {
+    background: none;
+    filter: none;
+    animation: none;
+    color: CanvasText;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .y2k-glitter-text,
+  .y2k-glitter-text--big { animation: none; }
+}
